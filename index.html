@@ -27,16 +27,53 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
 .score{background:linear-gradient(145deg,#101522,#171b27);border:1px solid rgba(53,201,255,.35);border-radius:11px;padding:8px 10px}.score strong{display:block;font-size:clamp(30px,4vw,42px);color:var(--gold);margin:2px 0}.score.bot{border-color:rgba(255,70,93,.45)}.score.bot strong{color:#ff6478}.target{font-size:10px;color:var(--muted);letter-spacing:.5px}
 .status{min-height:38px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:bold;margin:7px 0}
 .timer-wrap{width:min(420px,100%);margin:0 auto 12px;padding:9px 12px;border:1px solid rgba(53,201,255,.35);border-radius:12px;background:rgba(7,12,22,.72)}.timer-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d7dbea;margin-bottom:7px}.timer-number{font-size:20px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}.timer-track{height:8px;background:#30384b;border-radius:99px;overflow:hidden}.timer-bar{height:100%;width:100%;background:linear-gradient(90deg,#35c9ff,#ffd84d,#ff465d);border-radius:99px;transition:width .25s linear}.timer-wrap.urgent{border-color:var(--red);box-shadow:0 0 16px rgba(255,70,93,.2)}.timer-wrap.urgent .timer-number{color:#ff6478}
-.duel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 12px}.duel-card{background:radial-gradient(circle at 50% 0,#252a3c,#10131d 75%);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px}.duel-card .emoji{font-size:clamp(42px,6vw,62px);display:block;min-height:65px;filter:drop-shadow(0 5px 7px rgba(0,0,0,.45))}.duel-card small{color:#bfc8d9;letter-spacing:1px;font-size:10px}
-.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.bot-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 10px}
-.bot-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:55px;border:1px solid rgba(255,70,93,.24);border-radius:10px;background:linear-gradient(145deg,#271c2a,#171923);color:#ff9aa5;font-size:21px;filter:saturate(.75)}
-.bot-choice small{font-size:9px;color:#aeb5c5;letter-spacing:.7px}
-.choice{background:linear-gradient(145deg,#30364a,#1b2030);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:11px;padding:9px 5px;font-size:14px;font-weight:bold;cursor:pointer;transition:.18s}.choice span{display:block;font-size:32px;margin-bottom:3px}.choice:hover:not(:disabled){border-color:var(--gold);transform:translateY(-3px);box-shadow:0 0 16px rgba(255,216,77,.2)}.choice.selected{border-color:var(--gold);background:linear-gradient(145deg,#66501d,#302817);box-shadow:0 0 18px rgba(255,216,77,.35);opacity:1}.choice:disabled{opacity:.55;cursor:not-allowed}.choice.selected:disabled{opacity:1}
+.duel{
+  position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;
+  margin:12px 0 15px;padding:13px;
+  border:1px solid rgba(255,216,77,.48);border-radius:15px;
+  background:
+    linear-gradient(rgba(8,13,25,.62),rgba(8,13,25,.78)),
+    repeating-linear-gradient(0deg,rgba(53,201,255,.075) 0 1px,transparent 1px 34px),
+    repeating-linear-gradient(90deg,rgba(53,201,255,.075) 0 1px,transparent 1px 34px),
+    linear-gradient(135deg,#192b3d,#101725 48%,#2b1c2b);
+  box-shadow:inset 0 0 28px rgba(0,0,0,.45),0 0 18px rgba(255,216,77,.08)
+}
+.duel:before{content:"";position:absolute;left:50%;top:12px;bottom:12px;width:1px;background:linear-gradient(transparent,rgba(255,216,77,.55),transparent)}
+.duel-card{
+  position:relative;z-index:1;min-width:0;min-height:150px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  padding:12px 8px;border:2px solid rgba(255,216,77,.58);border-radius:9px;
+  background:
+    linear-gradient(145deg,rgba(24,35,53,.96),rgba(11,16,28,.96));
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.035),0 5px 14px rgba(0,0,0,.35)
+}
+.duel-card:after{content:"";position:absolute;inset:5px;border:1px solid rgba(255,216,77,.16);border-radius:5px;pointer-events:none}
+.duel-card small{color:#e5d39b;letter-spacing:1.7px;font-size:10px;font-weight:800}
+.duel-card .emoji{font-size:clamp(48px,7vw,70px);display:flex;align-items:center;justify-content:center;min-height:76px;filter:drop-shadow(0 5px 7px rgba(0,0,0,.6))}
+.duel-card b{font-size:13px;color:#fff;text-shadow:0 2px 5px #000}
+.bot-hand{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:100%;max-width:225px;margin:3px auto 6px}
+.bot-card{height:45px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,92,111,.55);border-radius:6px;background:linear-gradient(145deg,#542b42,#1d1b2c 70%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.045),0 3px 7px rgba(0,0,0,.35);font-size:21px;color:#ffcc68;transition:transform .25s,opacity .25s,filter .25s,border-color .25s,box-shadow .25s}
+.bot-card.revealed{background:linear-gradient(145deg,#354b68,#172438);border-color:#e8c75a;font-size:25px}
+.bot-card.chosen{transform:translateY(-7px) scale(1.12);border:2px solid #ffe27a;box-shadow:0 0 15px rgba(255,216,77,.65);filter:brightness(1.25);z-index:2}
+.bot-card.not-chosen{opacity:.62;filter:saturate(.75)}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.choice{
+  position:relative;overflow:hidden;min-height:94px;
+  background:linear-gradient(155deg,#34435c 0%,#1b263b 55%,#111827 100%);
+  color:#fff;border:2px solid rgba(197,173,111,.48);border-radius:10px;
+  padding:10px 5px;font-size:13px;font-weight:900;letter-spacing:.6px;
+  cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s;
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.035),0 5px 12px rgba(0,0,0,.28)
+}
+.choice:before{content:"";position:absolute;inset:5px;border:1px solid rgba(255,216,77,.18);border-radius:5px;pointer-events:none}
+.choice span{position:relative;z-index:1;display:block;font-size:35px;margin-bottom:5px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.55))}
+.choice:hover:not(:disabled){border-color:var(--gold);transform:translateY(-4px);box-shadow:0 0 18px rgba(255,216,77,.22),0 8px 16px rgba(0,0,0,.35)}.choice.selected{border-color:var(--gold);background:linear-gradient(145deg,#80621d,#392d17);box-shadow:0 0 22px rgba(255,216,77,.55);opacity:1;transform:translateY(-8px) scale(1.07);z-index:2;filter:brightness(1.2)}
+.choice:not(.selected):disabled{opacity:.42;filter:grayscale(.35) brightness(.8);transform:scale(.96)}
+.choice.not-selected{opacity:.58;filter:saturate(.65)}.choice:disabled{opacity:.55;cursor:not-allowed}.choice.selected:disabled{opacity:1}
 .note{color:#b7bfd0;font-size:12px;line-height:1.45;margin:10px 0 0}button.primary{background:linear-gradient(100deg,#e52e4c,#a91432);color:white;border:1px solid rgba(255,255,255,.2);border-radius:9px;padding:11px 19px;font-size:15px;font-weight:bold;cursor:pointer;box-shadow:0 5px 15px rgba(200,25,55,.22)}button.primary:hover{filter:brightness(1.15)}button:disabled{opacity:.5;cursor:not-allowed}
 .form-wrap{display:none;margin-top:14px;text-align:left;background:#101522;border:1px solid var(--gold);border-radius:12px;padding:13px}.form-wrap h3{text-align:center;color:var(--gold);margin:0 0 8px}.form-wrap p{text-align:center;color:#ccc;font-size:13px}.form-wrap input{display:block;width:100%;padding:11px;margin:8px 0;border:1px solid #596174;border-radius:8px;background:#eef1f7;color:#111;font-size:15px}.message{min-height:20px;color:var(--gold);font-size:13px;text-align:center;margin-top:8px}footer{color:#737d91;padding:10px;font-size:11px}
 @media(max-width:850px){.ranking-list{grid-template-columns:repeat(3,minmax(0,1fr))}.paneles{grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:14px}.patrocinio{grid-column:1}.game-panel{grid-column:2}}
-@media(max-width:620px){header{padding-top:18px}.ranking-panel{width:calc(100% - 20px);margin:10px auto 14px}.ranking-list{display:flex;overflow-x:auto;padding-bottom:4px}.rank-row{min-width:150px}.paneles{display:flex;flex-direction:column;align-items:stretch;padding:0 10px 18px}.patrocinio{order:1;max-width:100%;padding:6px}.patrocinio img{max-width:none}.game-panel{order:2}.game-panel{min-height:0}.choice{font-size:12px}.choice span{font-size:29px}.score{padding:8px 5px}.score strong{font-size:32px}}
+@media(max-width:620px){header{padding-top:18px}.ranking-panel{width:calc(100% - 20px);margin:10px auto 14px}.ranking-list{display:flex;overflow-x:auto;padding-bottom:4px}.rank-row{min-width:150px}.paneles{display:flex;flex-direction:column;align-items:stretch;padding:0 10px 18px}.patrocinio{order:1;max-width:100%;padding:6px}.patrocinio img{max-width:none}.game-panel{order:2}.game-panel{min-height:0}.choice{font-size:12px;min-height:84px}.choice span{font-size:29px}.duel{gap:7px;padding:8px}.duel-card{min-height:130px;padding:8px 4px}.score{padding:8px 5px}.score strong{font-size:32px}}
 </style>
 </head>
 <body>
@@ -66,14 +103,17 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
     <div class="timer-wrap" id="timerWrap"><div class="timer-top"><span>⏳ TIEMPO PARA ELEGIR</span><span class="timer-number"><span id="segundos">15</span>s</span></div><div class="timer-track"><div class="timer-bar" id="timerBar"></div></div></div>
     <div class="duel">
       <div class="duel-card"><small>TU JUGADA</small><span class="emoji" id="cartaJugador">❔</span><b id="textoJugador">Esperando...</b></div>
-      <div class="duel-card"><small>DAEBOT</small><span class="emoji" id="cartaDaebot">🤖</span><b id="textoDaebot">Preparando...</b></div>
+      <div class="duel-card bot-side">
+        <small>DAEBOT</small>
+        <div class="bot-hand" id="botHand" aria-label="Tres cartas ocultas de DAEBOT">
+          <div class="bot-card" data-bot-card="piedra">🔒</div>
+          <div class="bot-card" data-bot-card="papel">🔒</div>
+          <div class="bot-card" data-bot-card="tijeras">🔒</div>
+        </div>
+        <span class="emoji" id="cartaDaebot">🤖</span><b id="textoDaebot">Preparando...</b>
+      </div>
     </div>
-    <div class="bot-choices" aria-label="Opciones ocultas de DAEBOT">
-      <div class="bot-choice">🔒<small>PIEDRA</small></div>
-      <div class="bot-choice">🔒<small>PAPEL</small></div>
-      <div class="bot-choice">🔒<small>TIJERAS</small></div>
-    </div>
-    <p>Selecciona tu carta antes de que termine el tiempo:</p>
+    <p>Elige tu carta de duelo antes de que termine el tiempo:</p>
     <div class="choices">
       <button class="choice" data-jugada="piedra"><span>✊</span>PIEDRA</button>
       <button class="choice" data-jugada="papel"><span>✋</span>PAPEL</button>
@@ -228,6 +268,22 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
     turnoActivo = false;
   }
 
+  function actualizarManoDaebot(revelar = false) {
+    const cartas = Array.from(document.querySelectorAll(".bot-card"));
+    cartas.forEach(carta => {
+      const jugada = carta.dataset.botCard;
+      carta.classList.remove("revealed", "chosen", "not-chosen");
+      if (revelar) {
+        carta.classList.add("revealed");
+        carta.textContent = ICONOS[jugada];
+        if (jugada === jugadaPreparadaDaebot) carta.classList.add("chosen");
+        else carta.classList.add("not-chosen");
+      } else {
+        carta.textContent = "🔒";
+      }
+    });
+  }
+
   function iniciarTurno() {
     if (partidaTerminada) return;
     detenerTemporizador();
@@ -241,8 +297,9 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
     $("textoJugador").textContent = "Elección pendiente";
     $("cartaDaebot").textContent = "🤔";
     $("textoDaebot").textContent = "Eligiendo...";
+    actualizarManoDaebot(false);
     $("estado").textContent = "🤖 DAEBOT está pensando... ¡Tienes 15 segundos!";
-    botones.forEach(b => b.classList.remove("selected"));
+    botones.forEach(b => b.classList.remove("selected", "not-selected"));
 
     // La jugada ya está calculada y queda oculta; este cambio comunica que DAEBOT terminó.
     setTimeout(() => {
@@ -278,6 +335,7 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
   function revelarRonda() {
     if (partidaTerminada) return;
     bloquearBotones(true);
+    actualizarManoDaebot(true);
     $("cartaDaebot").textContent = ICONOS[jugadaPreparadaDaebot];
     $("textoDaebot").textContent = NOMBRES[jugadaPreparadaDaebot];
 
@@ -297,6 +355,10 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
 
     $("cartaJugador").textContent = ICONOS[jugadaElegidaJugador];
     $("textoJugador").textContent = NOMBRES[jugadaElegidaJugador];
+    botones.forEach(b => {
+      b.classList.toggle("selected", b.dataset.jugada === jugadaElegidaJugador);
+      b.classList.toggle("not-selected", b.dataset.jugada !== jugadaElegidaJugador);
+    });
     $("estado").textContent = "🎭 ¡REVELANDO LAS DOS JUGADAS!";
     setTimeout(() => {
       if (!partidaTerminada) resolverRonda(jugadaElegidaJugador, jugadaPreparadaDaebot);
