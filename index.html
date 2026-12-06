@@ -1,767 +1,363 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-
 <meta charset="UTF-8">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAEBOT | Piedra, Papel o Tijeras</title>
 <style>
-
-body {
-  margin: 0;
-  font-family: Arial;
-  background: #111;
-  color: white;
-  text-align: center;
-}
-
-.titulo {
-  font-size: 42px;
-  color: gold;
-  text-shadow: 0 0 10px red;
-  margin-top: 15px;
-  margin-bottom: 25px;
-}
-
-input {
-  width: 320px;
-  padding: 15px;
-  margin: 8px;
-  font-size: 22px;
-  border-radius: 8px;
-  border: none;
-}
-
-button {
-  padding: 15px 30px;
-  font-size: 22px;
-  border-radius: 8px;
-  border: none;
-  background: red;
-  color: white;
-  cursor: pointer;
-  margin: 8px;
-}
-
-button:hover {
-  background: darkred;
-}
-
-.paneles {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 40px;
-  margin-bottom: 20px;
-}
-
-.patrocinio,
-.ranking-panel {
-  width: 250px;
-}
-
-.ranking-panel {
-  background: #222;
-  border: 3px solid gold;
-  border-radius: 15px;
-  padding: 15px;
-  height: 420px;
-  box-shadow: 0 0 15px gold;
-
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-
-.ranking-panel h2 {
-  color: gold;
-}
-
-.patrocinio img {
-  width: 220px;
-  border-radius: 15px;
-  border: 3px solid gold;
-  box-shadow: 0 0 15px red;
-}
-
-.ranking-panel p {
-  margin: 8px 0;
-  font-size: 18px;
-}
-  .panel-estrellas {
-  display: flex;
-  justify-content: center;
-  gap: 25px;
-  margin: 25px;
-}
-
-.busquedas-panel {
-  width: 850px;
-  height: 320px;
-  background: #222;
-  border: 3px solid gold;
-  border-radius: 15px;
-  padding: 15px;
-  box-shadow: 0 0 15px gold;
-  overflow-y: auto;
-}
-
-.reloj-panel {
-  width: 250px;
-  background: #222;
-  border: 3px solid red;
-  border-radius: 15px;
-  padding: 15px;
-  box-shadow: 0 0 15px red;
-}
-
-#relojGlobal {
-  font-size: 50px;
-  color: gold;
-  font-weight: bold;
-}
-
-.fila-estrella {
-  margin: 8px;
-  padding: 10px;
-  border-bottom: 1px solid #555;
-  font-size: 18px;
-  text-align: left;
-}
-/* ================= RADAR ================= */
-
-#radarOverlay{
-
-    position:absolute;
-
-    inset:0;
-
-    z-index:5000;
-
-    pointer-events:none;
-
-}
-#map{
-    width:95%;
-    height:700px;
-    margin:20px auto;
-    border-radius:20px;
-    overflow:hidden;
-    border:4px solid gold;
-}
- #radarFrame{
-
-    width:100%;
-
-    height:100%;
-
-    display:block;
-
-}
-  .leaflet-pane{
-
-    z-index:1 !important;
-
-}
-
-.leaflet-top,
-.leaflet-bottom{
-
-    z-index:2 !important;
-
-}
-  /* ===== Barra de desplazamiento del ranking ===== */
-
-.ranking-panel::-webkit-scrollbar{
-    width:10px;
-}
-
-.ranking-panel::-webkit-scrollbar-track{
-    background:#111;
-    border-radius:10px;
-}
-
-.ranking-panel::-webkit-scrollbar-thumb{
-    background:gold;
-    border-radius:10px;
-    border:2px solid #222;
-}
-
-.ranking-panel::-webkit-scrollbar-thumb:hover{
-    background:#FFD700;
-}
+:root{--gold:#f5cf45;--red:#d71920;--bg:#101010;--panel:#202020;--muted:#aaa}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#292018 0,#101010 48%);color:#fff;font-family:Arial,sans-serif;text-align:center}
+header{padding:22px 12px 12px}
+h1{margin:0;color:var(--gold);font-size:clamp(27px,4vw,44px);text-shadow:0 0 12px #b32121}
+.subtitulo{margin:8px 0 0;color:#ddd;font-size:15px;letter-spacing:2px}
+.paneles{display:grid;grid-template-columns:250px minmax(320px,760px) 270px;gap:22px;justify-content:center;align-items:start;padding:18px;max-width:1380px;margin:auto}
+.patrocinio img{width:100%;max-width:250px;border:3px solid var(--gold);border-radius:15px;box-shadow:0 0 16px #9b1717}
+.panel{background:linear-gradient(145deg,#252525,#171717);border:2px solid var(--gold);border-radius:16px;padding:17px;box-shadow:0 0 16px #000}
+.ranking-panel{height:440px;overflow:auto}
+h2{color:var(--gold);margin:5px 0 15px}
+.ranking-list{display:flex;flex-direction:column;gap:8px;text-align:left}
+.rank-row{display:flex;justify-content:space-between;gap:8px;padding:10px;border-bottom:1px solid #444;border-radius:7px;background:#292929}
+.rank-row:first-child{border:1px solid #b89427}
+.rank-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank-points{color:var(--gold);font-weight:bold;white-space:nowrap}
+.game-panel{min-height:440px}
+.scoreboard{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+.score{background:#111;border:1px solid #555;border-radius:12px;padding:12px}
+.score strong{display:block;font-size:clamp(32px,5vw,48px);color:var(--gold);margin-top:5px}
+.score.bot strong{color:#ff6464}
+.target{font-size:12px;color:var(--muted)}
+.status{min-height:48px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:bold;margin:12px 0}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 18px}
+.duel-card{background:#111;border:1px solid #555;border-radius:12px;padding:13px}
+.duel-card .emoji{font-size:clamp(48px,8vw,76px);display:block;min-height:82px}
+.duel-card small{color:var(--muted);letter-spacing:1px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.choice{background:#292929;color:#fff;border:2px solid #666;border-radius:12px;padding:13px 5px;font-size:17px;font-weight:bold;cursor:pointer;transition:.15s}
+.choice span{display:block;font-size:38px;margin-bottom:6px}
+.choice:hover:not(:disabled){border-color:var(--gold);transform:translateY(-3px);box-shadow:0 0 12px #a37b1a}
+.choice:disabled{opacity:.45;cursor:not-allowed}
+.note{color:#bbb;font-size:13px;line-height:1.5;margin:15px 0 0}
+button.primary{background:var(--red);color:white;border:0;border-radius:9px;padding:13px 22px;font-size:17px;font-weight:bold;cursor:pointer}
+button.primary:hover{background:#a90f15}
+button:disabled{opacity:.5;cursor:not-allowed}
+.form-wrap{display:none;margin-top:18px;text-align:left;background:#111;border:1px solid var(--gold);border-radius:12px;padding:16px}
+.form-wrap h3{text-align:center;color:var(--gold);margin:0 0 8px}
+.form-wrap p{text-align:center;color:#ccc;font-size:14px}
+.form-wrap input{display:block;width:100%;padding:13px;margin:9px 0;border:1px solid #555;border-radius:8px;background:#eee;color:#111;font-size:16px}
+.message{min-height:22px;color:var(--gold);font-size:14px;text-align:center;margin-top:9px}
+footer{color:#777;padding:12px;font-size:12px}
+@media(max-width:950px){.paneles{grid-template-columns:minmax(0,1fr) minmax(0,2fr);max-width:800px}.patrocinio{grid-column:1}.game-panel{grid-column:2;grid-row:1/3}.ranking-panel{grid-column:1;height:360px}}
+@media(max-width:650px){.paneles{display:flex;flex-direction:column;align-items:stretch;padding:12px}.patrocinio{order:1}.game-panel{order:2}.ranking-panel{order:3;width:100%;height:330px}.patrocinio img{max-width:220px}.game-panel{min-height:0}.choice{font-size:14px}.choice span{font-size:32px}}
 </style>
-
-<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
-
 </head>
-
 <body>
+<header>
+  <h1>🤖 DAEBOT</h1>
+  <p class="subtitulo">PIEDRA · PAPEL · TIJERAS</p>
+</header>
 
-<h1 class="titulo" id="tituloPrincipal">
+<main class="paneles">
+  <aside class="patrocinio">
+    <img src="https://raw.githubusercontent.com/fernandodaebot/radar-del-dragon/refs/heads/main/IMAGEN.png" alt="Patrocinador">
+  </aside>
 
-🐉RADAR HISTORICO DE BOLIVIA POR FERNANDO DAEBOT🐉
+  <section class="panel game-panel">
+    <h2>⚔️ DESAFÍA A DAEBOT</h2>
+    <div class="scoreboard">
+      <div class="score"><span>JUGADOR</span><strong id="puntosJugador">0</strong><span class="target">META: 10 VICTORIAS</span></div>
+      <div class="score bot"><span>DAEBOT</span><strong id="puntosDaebot">0</strong><span class="target">META: 10 VICTORIAS</span></div>
+    </div>
+    <div class="status" id="estado">DAEBOT está listo. ¡Elige tu jugada!</div>
+    <div class="duel">
+      <div class="duel-card"><small>TU JUGADA</small><span class="emoji" id="cartaJugador">❔</span><b id="textoJugador">Esperando...</b></div>
+      <div class="duel-card"><small>DAEBOT</small><span class="emoji" id="cartaDaebot">🤖</span><b id="textoDaebot">Analizando...</b></div>
+    </div>
+    <p>Selecciona tu carta:</p>
+    <div class="choices">
+      <button class="choice" data-jugada="piedra"><span>✊</span>PIEDRA</button>
+      <button class="choice" data-jugada="papel"><span>✋</span>PAPEL</button>
+      <button class="choice" data-jugada="tijeras"><span>✌️</span>TIJERAS</button>
+    </div>
+    <p class="note">La partida termina cuando tú o DAEBOT consigue 10 victorias. Los empates no suman puntos.</p>
 
-</h1>
+    <div class="form-wrap" id="registro">
+      <h3>🏆 ¡VICTORIA! REGISTRA TUS PUNTOS</h3>
+      <p>Introduce tus datos para acumular 1 punto en el TOP global. Tu celular identifica tu cuenta y no se mostrará públicamente.</p>
+      <form id="formRegistro">
+        <input id="nombre" type="text" maxlength="40" placeholder="Tu nombre" required>
+        <input id="celular" type="tel" inputmode="tel" maxlength="20" placeholder="Número de celular" required>
+        <button class="primary" id="guardarBtn" type="submit">GUARDAR MI PUNTO</button>
+      </form>
+      <div class="message" id="mensajeRegistro"></div>
+    </div>
+    <div class="message" id="mensajePartida"></div>
+    <button class="primary" id="nuevaPartida" style="display:none;margin-top:12px">JUGAR OTRA PARTIDA</button>
+  </section>
 
-<div class="paneles">
-
-  <div class="patrocinio">
-
-      <img
-  src="https://raw.githubusercontent.com/fernandodaebot/radar-del-dragon/refs/heads/main/IMAGEN.png">
-
-  </div>
-
-  <div>
-
-    <input
-      id="jugador"
-      placeholder="Tu Nombre">
-
-    <br>
-
-    <input
-      id="celular"
-      placeholder="Celular">
-
-    <br>
-
-    <input
-      id="codigoManual"
-      placeholder="Código encontrado">
-
-    <br>
-
-    <button onclick="validarManual()">
-      Validar Código
-    </button>
-
-  </div>
-
-  <div class="ranking-panel">
-
+  <aside class="panel ranking-panel">
     <h2>🏆 TOP JUGADORES</h2>
+    <div class="ranking-list" id="ranking"><div class="rank-row">Cargando clasificación...</div></div>
+  </aside>
+</main>
 
-    <div id="ranking">
-        Cargando...
-    </div>
+<footer>DAEBOT · Campeonato de Piedra, Papel o Tijeras</footer>
 
-</div>
-</div>
-
-<div class="panel-estrellas">
-
-  <div class="busquedas-panel">
-
-    <h2>⭐ AUN QUEDAN 65 BÚSQUEDAS ACTIVAS PODRIAN AÑADIRSE MAS BUSQUEDASHASTA QUE TERMINE EL EVENTO ⭐</h2>
-
-    <div id="listaEstrellas">
-
-      Cargando búsquedas...
-
-    </div>
-
-  </div>
-
-  <div class="reloj-panel">
-
-<h2 id="tituloReloj">
-  🐉 RADAR DEL DRAGÓN
-</h2>
-
-<div style="
-font-size:18px;
-color:gold;
-margin-bottom:10px;
-">
-Próxima aparición de esfera
-</div>
-
-<div id="relojGlobal">
-  15:00
-</div>
-
-  </div>
-
-</div>
-
-<div id="radar-container">
-
-    <div id="map"></div>
-
-</div>
-  
-  <audio id="musicaFondo" loop>
- <source src="sonido.mp3" type="audio/mpeg">
+<audio id="musicaFondo" loop>
+  <source src="sonido.mp3" type="audio/mpeg">
 </audio>
-<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 
 <script>
+(() => {
+  "use strict";
 
-window.onload = function() {
+  // Se reutiliza la dirección del Google Apps Script del Radar.
+  const API_URL = "https://script.google.com/macros/s/AKfycbyDpDviz_a9DOrTrpzOvgY5panW1bZ-g_5o59lsgd4D0TFB60TEm1_w5ZCgLQJUxLAG0w/exec";
 
- const map = L.map('map');
+  const OPCIONES = ["piedra", "papel", "tijeras"];
+  const ICONOS = { piedra: "✊", papel: "✋", tijeras: "✌️" };
+  const NOMBRES = { piedra: "PIEDRA", papel: "PAPEL", tijeras: "TIJERAS" };
 
-const bolivia = [
-    [-22.9, -69.7], // Suroeste
-    [-9.6, -57.3]   // Noreste
-];
+  let puntosJugador = 0;
+  let puntosDaebot = 0;
+  let ultimaJugadaJugador = null;
+  let ultimaJugadaDaebot = null;
+  let partidaTerminada = false;
+  let puntoGuardado = false;
 
-map.fitBounds(bolivia);
-document.addEventListener(
-  "click",
-  function() {
+  const $ = id => document.getElementById(id);
+  const botones = Array.from(document.querySelectorAll(".choice"));
 
-    const musica =
-    document.getElementById("musicaFondo");
-
-    musica.play()
-    .catch(error => {
-      console.log(error);
-    });
-
-  },
-  { once: true }
-);
-
- L.tileLayer(
-'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-{
-    maxZoom: 19,
-    updateWhenZooming: false,
-    updateWhenIdle: true,
-    keepBuffer: 8
-}
-).addTo(map);
-const marcadores = {};
-const estrellasMapa = {};
-  function cargarEntradas() {
-
-    fetch(
-      "https://script.google.com/macros/s/AKfycbyDpDviz_a9DOrTrpzOvgY5panW1bZ-g_5o59lsgd4D0TFB60TEm1_w5ZCgLQJUxLAG0w/exec?accion=listar"
-    )
-
-    .then(res => res.json())
-
-    .then(data => {
-
-    console.log(data);
-
-    data.forEach(ent => {
-
-let tamano = 32;
-let zoomMinimo = 14;
-
-const clownIcon = L.divIcon({
-    html: "<img src='bandera.png' width='40' height='40'>",
-    className: "",
-    iconSize: [32,32],
-    iconAnchor: [16,16],
-    popupAnchor: [0,-16]
-});
-
-        const marker = L.marker(
-          [
-            parseFloat(ent.latitud),
-            parseFloat(ent.longitud)
-          ],
-          {
-            icon: clownIcon
-          }
-        ).addTo(map);
-marker.zoomMinimo = zoomMinimo;
-
-if (map.getZoom() < marker.zoomMinimo) {
-    map.removeLayer(marker);
-}
-       let estadoVisual =
-(ent.estado === "DISPONIBLE")
-? "🟢 DISPONIBLE"
-: "🔴 RECLAMADA";
-
-marker.bindPopup(`
-<h3>🇧🇴 ${ent.nombre}</h3>
-
-<p>${ent.descripcion || ""}</p>
-
-<p><b>Estado:</b> ${estadoVisual}</p>
-
-<p><b>Código:</b> ${ent.codigo}</p>
-`);
-        marcadores[ent.codigo] = marker;
-
-      });
-
-    })
-
-    .catch(error => {
-
-      console.error(
-        "Error cargando entradas:",
-        error
-      );
-
-    });
-
-  }
-
-function cargarEstrellas() {
-
-  fetch(
-    "https://script.google.com/macros/s/AKfycbyDpDviz_a9DOrTrpzOvgY5panW1bZ-g_5o59lsgd4D0TFB60TEm1_w5ZCgLQJUxLAG0w/exec?accion=estadoEstrellas"
-  )
-
-  .then(res => res.json())
-
-  .then(data => {
-
-    let html = "";
-data.reverse();
-    data.forEach(estrella => {
-     if (
-  !estrellasMapa[estrella.codigo]
-) {
-
-      // temporalmente sin filtro de zoom
-let tamano = 25;
-let zoomMinimo = 14;
-
-if (estrella.ciudadVisible) {
-  tamano = 25;
-  zoomMinimo = 14;
-}
-
-if (estrella.visible) {
-  tamano = 32;
-  zoomMinimo = 13;
-}
-const estrellaIcon = L.divIcon({
-html:
-"<div style='font-size:" +
-tamano +
-"px;'>⭐</div>",
-
-  className: "emoji-marker",
-
-  iconSize: [
-    tamano,
-    tamano
-  ]
-});
-
-const marker = L.marker(
-[
-  parseFloat(estrella.latitud),
-  parseFloat(estrella.longitud)
-],
-{
-  icon: estrellaIcon
-}
-);
-
-marker.zoomMinimo = zoomMinimo;
-
-if (
-  map.getZoom()
-  >=
-  marker.zoomMinimo
-) {
-  marker.addTo(map);
-}
-  marker.bindPopup(
-  "<h3>⭐ ESTRELLA</h3>" +
-  "<p><b>Código:</b> " +
-  estrella.codigo +
-  "</p>"
-);
-
-  estrellasMapa[
-    estrella.codigo
-  ] = marker;
-      
-
-  
-}
-      let icono = "🎪";
-
-      if (estrella.tipo == "RARA")
-        icono = "🎭";
-
-      if (estrella.tipo == "LEGENDARIA")
-        icono = "🦷";
-
-      let ciudad = "???";
-
-      if (estrella.ciudadVisible) {
-        ciudad = estrella.ciudad;
-      }
-
-      let estadoVisual = "🔍 BUSCANDO";
-
-      if (estrella.visible) {
-        estadoVisual = "⭐ VISIBLE";
-      }
-
-      html +=
-      "<div class='fila-estrella'>" +
-      icono +
-      " 🌎 " +
-      estrella.pais +
-      " | 🏙️ " +
-      ciudad +
-      " | " +
-      estadoVisual +
-      "</div>";
-
-    });
-console.log("HTML:", html);
-    document
-    .getElementById("listaEstrellas")
-    .innerHTML = html;
-
-  });
-
-}
   function cargarRanking() {
+    fetch(API_URL + "?accion=ranking")
+      .then(r => {
+        if (!r.ok) throw new Error("No se pudo consultar el ranking");
+        return r.json();
+      })
+      .then(data => {
+        const contenedor = $("ranking");
+        contenedor.replaceChildren();
 
-    fetch(
-      "https://script.google.com/macros/s/AKfycbyDpDviz_a9DOrTrpzOvgY5panW1bZ-g_5o59lsgd4D0TFB60TEm1_w5ZCgLQJUxLAG0w/exec?accion=ranking"
-    )
-
-    .then(res => res.json())
-
-    .then(data => {
-
-      let html = "";
-
-      data.forEach((jugador,index) => {
-
-        html +=
-          "<p><b>" +
-          (index + 1) +
-          ".</b> " +
-          jugador.nombre +
-          " - " +
-          jugador.puntos +
-          " pts</p>";
-
-      });
-
-      document
-      .getElementById("ranking")
-      .innerHTML = html;
-
-    })
-
-    .catch(error => {
-
-      console.error(
-        "Error cargando ranking:",
-        error
-      );
-
-    });
-
-  }
-
-  window.validarManual = function() {
-
-    const nombre =
-      document.getElementById("jugador").value;
-
-    const codigo =
-      document.getElementById("codigoManual").value;
-
-    const celular =
-      document.getElementById("celular").value;
-
-    fetch(
-      "https://script.google.com/macros/s/AKfycbyDpDviz_a9DOrTrpzOvgY5panW1bZ-g_5o59lsgd4D0TFB60TEm1_w5ZCgLQJUxLAG0w/exec",
-      {
-        method: "POST",
-
-        body: JSON.stringify({
-
-          accion: "validar",
-          nombre: nombre,
-          celular: celular,
-          codigo: codigo
-
-        })
-
-      }
-    )
-
-    .then(res => res.json())
-
-    .then(resp => {
-
-      if (resp.estado === "ok") {
-
-        if (marcadores[codigo]) {
-
-          map.removeLayer(
-            marcadores[codigo]
-          );
-
+        if (!Array.isArray(data) || data.length === 0) {
+          contenedor.textContent = "Todavía no hay jugadores.";
+          return;
         }
 
-        cargarRanking();
+        data.slice(0, 20).forEach((jugador, indice) => {
+          const fila = document.createElement("div");
+          fila.className = "rank-row";
 
-        alert(
-          "🎉 +" +
-          resp.puntos +
-          " puntos"
-        );
+          const nombre = document.createElement("span");
+          nombre.className = "rank-name";
+          nombre.textContent = (indice + 1) + ". " + (jugador.nombre || "Jugador");
 
-      } else {
+          const puntos = document.createElement("span");
+          puntos.className = "rank-points";
+          puntos.textContent = Number(jugador.puntos || 0) + " pts";
 
-        alert(
-          "❌ Código inválido o ya usado"
-        );
+          fila.append(nombre, puntos);
+          contenedor.appendChild(fila);
+        });
+      })
+      .catch(() => {
+        $("ranking").textContent = "No se pudo cargar el TOP. Intenta actualizar la página.";
+      });
+  }
 
-      }
+  function actualizarMarcador() {
+    $("puntosJugador").textContent = puntosJugador;
+    $("puntosDaebot").textContent = puntosDaebot;
+  }
 
-    })
+  function bloquearBotones(bloquear) {
+    botones.forEach(b => b.disabled = bloquear);
+  }
 
-    .catch(error => {
+  function elegirJugadaDaebot() {
+    // Predicción conductual sencilla:
+    // si el jugador ganó la ronda anterior, suele repetir;
+    // si perdió, se predice que avanza piedra -> papel -> tijeras -> piedra.
+    if (!ultimaJugadaJugador || !ultimaJugadaDaebot) {
+      return OPCIONES[Math.floor(Math.random() * OPCIONES.length)];
+    }
 
-      alert(
-        "ERROR: " + error
-      );
+    let prediccion;
+    const jugadorGanoAnterior = resultadoRonda(ultimaJugadaJugador, ultimaJugadaDaebot) === "jugador";
 
+    if (jugadorGanoAnterior) {
+      prediccion = ultimaJugadaJugador;
+    } else {
+      const indice = OPCIONES.indexOf(ultimaJugadaJugador);
+      prediccion = OPCIONES[(indice + 1) % 3];
+    }
+
+    // DAEBOT elige la jugada que vence a la predicción.
+    const contraria = { piedra: "papel", papel: "tijeras", tijeras: "piedra" };
+    return contraria[prediccion];
+  }
+
+  function resultadoRonda(jugador, daebot) {
+    if (jugador === daebot) return "empate";
+    if (
+      (jugador === "piedra" && daebot === "tijeras") ||
+      (jugador === "papel" && daebot === "piedra") ||
+      (jugador === "tijeras" && daebot === "papel")
+    ) return "jugador";
+    return "daebot";
+  }
+
+  function animarDaebot() {
+    return new Promise(resolve => {
+      const carta = $("cartaDaebot");
+      let vueltas = 0;
+      const secuencia = ["✊", "✋", "✌️"];
+      const intervalo = setInterval(() => {
+        carta.textContent = secuencia[vueltas % 3];
+        vueltas++;
+        if (vueltas >= 9) {
+          clearInterval(intervalo);
+          carta.textContent = "🤖";
+          $("textoDaebot").textContent = "¡Tu turno!";
+          resolve();
+        }
+      }, 90);
     });
+  }
 
-  };
+  async function jugar(jugadaJugador) {
+    if (partidaTerminada) return;
+    bloquearBotones(true);
+    $("estado").textContent = "DAEBOT está eligiendo...";
+    $("cartaJugador").textContent = ICONOS[jugadaJugador];
+    $("textoJugador").textContent = NOMBRES[jugadaJugador];
 
-cargarEntradas();
-cargarRanking();
-cargarEstrellas();
-map.on("zoomend", function() {
+    // Animación de suspenso; la jugada real se calcula al resolver la ronda.
+    await animarDaebot();
 
-  // Control de las estrellas
-  Object.values(estrellasMapa)
-  .forEach(marker => {
+    const jugadaDaebot = elegirJugadaDaebot();
+    $("cartaDaebot").textContent = ICONOS[jugadaDaebot];
+    $("textoDaebot").textContent = NOMBRES[jugadaDaebot];
 
-    if (map.getZoom() >= marker.zoomMinimo) {
+    const resultado = resultadoRonda(jugadaJugador, jugadaDaebot);
 
-      if (!map.hasLayer(marker)) {
-        marker.addTo(map);
-      }
-
+    if (resultado === "jugador") {
+      puntosJugador++;
+      $("estado").textContent = "🎉 ¡GANASTE ESTA RONDA!";
+    } else if (resultado === "daebot") {
+      puntosDaebot++;
+      $("estado").textContent = "🤖 DAEBOT GANA ESTA RONDA";
     } else {
-
-      if (map.hasLayer(marker)) {
-        map.removeLayer(marker);
-      }
-
+      $("estado").textContent = "🤝 ¡EMPATE! Nadie suma puntos.";
     }
 
-  });
+    ultimaJugadaJugador = jugadaJugador;
+    ultimaJugadaDaebot = jugadaDaebot;
+    actualizarMarcador();
 
-  // Control de las banderas
-  Object.values(marcadores)
-  .forEach(marker => {
-
-    if (map.getZoom() >= marker.zoomMinimo) {
-
-      if (!map.hasLayer(marker)) {
-        marker.addTo(map);
-      }
-
-    } else {
-
-      if (map.hasLayer(marker)) {
-        map.removeLayer(marker);
-      }
-
+    if (puntosJugador >= 10 || puntosDaebot >= 10) {
+      terminarPartida();
+      return;
     }
 
+    bloquearBotones(false);
+  }
+
+  function terminarPartida() {
+    partidaTerminada = true;
+    bloquearBotones(true);
+
+    if (puntosJugador === 10) {
+      $("estado").textContent = "🏆 ¡DERROTASTE A DAEBOT!";
+      $("registro").style.display = "block";
+      $("mensajePartida").textContent = "Ganaste la partida. Registra tus datos para sumar 1 punto al TOP.";
+    } else {
+      $("estado").textContent = "🤖 DAEBOT GANÓ ESTA PARTIDA";
+      $("mensajePartida").textContent = "¡No te rindas! Puedes iniciar otra partida.";
+      $("nuevaPartida").style.display = "inline-block";
+    }
+  }
+
+  $("formRegistro").addEventListener("submit", event => {
+    event.preventDefault();
+    if (puntoGuardado) return;
+
+    const nombre = $("nombre").value.trim();
+    const celular = $("celular").value.replace(/[^\d+]/g, "");
+
+    if (nombre.length < 2 || celular.replace(/\D/g, "").length < 7) {
+      $("mensajeRegistro").textContent = "Revisa tu nombre y número de celular.";
+      return;
+    }
+
+    const boton = $("guardarBtn");
+    boton.disabled = true;
+    $("mensajeRegistro").textContent = "Guardando tu punto...";
+
+    fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        accion: "registrarVictoria",
+        nombre: nombre,
+        celular: celular,
+        puntos: 1
+      })
+    })
+    .then(r => r.json())
+    .then(resp => {
+      if (resp.estado !== "ok") {
+        throw new Error(resp.mensaje || "No se pudo guardar el resultado.");
+      }
+
+      puntoGuardado = true;
+      $("mensajeRegistro").textContent = "✅ ¡Punto acumulado en el TOP!";
+      $("formRegistro").style.display = "none";
+      $("nuevaPartida").style.display = "inline-block";
+      cargarRanking();
+    })
+    .catch(error => {
+      boton.disabled = false;
+      $("mensajeRegistro").textContent = "Error al guardar: " + error.message;
+    });
   });
 
-});  
-  setInterval(
-    cargarRanking,
-    15000
-  );
-  setInterval(function(){
+  function reiniciarPartida() {
+    puntosJugador = 0;
+    puntosDaebot = 0;
+    ultimaJugadaJugador = null;
+    ultimaJugadaDaebot = null;
+    partidaTerminada = false;
+    puntoGuardado = false;
 
-  fetch(
-    "https://script.google.com/macros/s/AKfycbyDpDviz_a9DOrTrpzOvgY5panW1bZ-g_5o59lsgd4D0TFB60TEm1_w5ZCgLQJUxLAG0w/exec?accion=proxima"
-  )
+    actualizarMarcador();
+    $("estado").textContent = "DAEBOT está listo. ¡Elige tu jugada!";
+    $("cartaJugador").textContent = "❔";
+    $("cartaDaebot").textContent = "🤖";
+    $("textoJugador").textContent = "Esperando...";
+    $("textoDaebot").textContent = "Analizando...";
+    $("registro").style.display = "none";
+    $("formRegistro").reset();
+    $("formRegistro").style.display = "block";
+    $("guardarBtn").disabled = false;
+    $("mensajeRegistro").textContent = "";
+    $("mensajePartida").textContent = "";
+    $("nuevaPartida").style.display = "none";
+    bloquearBotones(false);
+  }
 
-  .then(res => res.json())
-
-  .then(data => {
-
-    let ahora = new Date();
-
-    let siguiente =
-new Date(data.proxima);
-    let diferencia =
-Math.max(
-  0,
-  Math.floor(
-    (
-      siguiente.getTime()
-      -
-      ahora.getTime()
-    ) / 1000
-  )
-);
-if (diferencia <= 0) {
-
-document
-.getElementById("relojGlobal")
-.innerHTML =
-"<span style='font-size:24px'>✨ MATERIALIZANDO ESFERA...</span>";
-
-  return;
-
-}
-    let horas =
-    Math.floor(
-      diferencia / 3600
-    );
-
-    let minutos =
-    Math.floor(
-      (diferencia % 3600)
-      / 60
-    );
-
-    let segundos =
-    diferencia % 60;
-
-   document
-.getElementById("tituloReloj")
-.innerHTML =
-"⏳TIEMPO RESTANTE⏳";
-
-    document
-    .getElementById("relojGlobal")
-    .innerHTML =
-    String(horas)
-    .padStart(2,"0")
-    + ":" +
-    String(minutos)
-    .padStart(2,"0")
-    + ":" +
-    String(segundos)
-    .padStart(2,"0");
-
+  botones.forEach(boton => {
+    boton.addEventListener("click", () => {
+      const musica = $("musicaFondo");
+      if (musica.paused) musica.play().catch(() => {});
+      jugar(boton.dataset.jugada);
+    });
   });
 
-},1000);
-  setInterval(
-  cargarEstrellas,
-  15000
-);
+  $("nuevaPartida").addEventListener("click", reiniciarPartida);
 
-};
-
+  cargarRanking();
+  setInterval(cargarRanking, 15000);
+})();
 </script>
-
-
-
 </body>
 </html>
