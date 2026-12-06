@@ -63,7 +63,7 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
       <div class="score bot"><span>DAEBOT</span><strong id="puntosDaebot">0</strong><span class="target">META: 10 VICTORIAS</span></div>
     </div>
     <div class="status" id="estado">DAEBOT está listo. ¡Elige tu jugada!</div>
-    <div class="timer-wrap" id="timerWrap"><div class="timer-top"><span>⏳ TIEMPO PARA ELEGIR</span><span class="timer-number"><span id="segundos">10</span>s</span></div><div class="timer-track"><div class="timer-bar" id="timerBar"></div></div></div>
+    <div class="timer-wrap" id="timerWrap"><div class="timer-top"><span>⏳ TIEMPO PARA ELEGIR</span><span class="timer-number"><span id="segundos">15</span>s</span></div><div class="timer-track"><div class="timer-bar" id="timerBar"></div></div></div>
     <div class="duel">
       <div class="duel-card"><small>TU JUGADA</small><span class="emoji" id="cartaJugador">❔</span><b id="textoJugador">Esperando...</b></div>
       <div class="duel-card"><small>DAEBOT</small><span class="emoji" id="cartaDaebot">🤖</span><b id="textoDaebot">Preparando...</b></div>
@@ -79,7 +79,7 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
       <button class="choice" data-jugada="papel"><span>✋</span>PAPEL</button>
       <button class="choice" data-jugada="tijeras"><span>✌️</span>TIJERAS</button>
     </div>
-    <p class="note">Tienes 9 segundos para elegir. Ambos deciden antes de revelar las cartas. El primero en llegar a 10 gana; al registrar la partida se acumulan los puntos de ambos. Los empates no suman.</p>
+    <p class="note">Tienes 15 segundos para elegir. Ambos deciden antes de revelar las cartas. El primero en llegar a 10 gana; al registrar la partida se acumulan los puntos de ambos. Los empates no suman.</p>
 
     <div class="form-wrap" id="registro">
       <h3>🏁 REGISTRA EL RESULTADO DE LA PARTIDA</h3>
@@ -122,7 +122,7 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
   let puntoGuardado = false;
   let jugadaPreparadaDaebot = null;
   let jugadaElegidaJugador = null;
-  let segundosRestantes = 9;
+  let segundosRestantes = 15;
   let puntosDaebotGlobales = 0;
   let temporizador = null;
   let turnoActivo = false;
@@ -216,7 +216,7 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
 
   function actualizarTemporizador() {
     $("segundos").textContent = segundosRestantes;
-    $("timerBar").style.width = (segundosRestantes / 9 * 100) + "%";
+    $("timerBar").style.width = (segundosRestantes / 15 * 100) + "%";
     $("timerWrap").classList.toggle("urgent", segundosRestantes <= 3);
   }
 
@@ -233,16 +233,25 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
     detenerTemporizador();
     jugadaPreparadaDaebot = elegirJugadaDaebot();
     jugadaElegidaJugador = null;
-    segundosRestantes = 9;
+    segundosRestantes = 15;
     turnoActivo = true;
     actualizarTemporizador();
     bloquearBotones(false);
     $("cartaJugador").textContent = "🌫️";
     $("textoJugador").textContent = "Elección pendiente";
-    $("cartaDaebot").textContent = "🌫️";
-    $("textoDaebot").textContent = "Elección oculta";
-    $("estado").textContent = "🤖 DAEBOT ya eligió. ¡Tienes 9 segundos!";
+    $("cartaDaebot").textContent = "🤔";
+    $("textoDaebot").textContent = "Eligiendo...";
+    $("estado").textContent = "🤖 DAEBOT está pensando... ¡Tienes 15 segundos!";
     botones.forEach(b => b.classList.remove("selected"));
+
+    // La jugada ya está calculada y queda oculta; este cambio comunica que DAEBOT terminó.
+    setTimeout(() => {
+      if (turnoActivo && !partidaTerminada) {
+        $("cartaDaebot").textContent = "🤖🔒";
+        $("textoDaebot").textContent = "¡Ya elegí!";
+        $("estado").textContent = "🤖 DAEBOT ya eligió. Tu turno: selecciona una carta.";
+      }
+    }, 1300);
 
     temporizador = setInterval(() => {
       segundosRestantes--;
@@ -261,9 +270,9 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
       b.disabled = true;
       b.classList.toggle("selected", b.dataset.jugada === jugada);
     });
-    $("cartaJugador").textContent = "🌫️";
-    $("textoJugador").textContent = "Elección bloqueada";
-    $("estado").textContent = "✅ Tu decisión está tomada. DAEBOT también eligió. Espera la revelación...";
+    $("cartaJugador").textContent = "🔐";
+    $("textoJugador").textContent = "Tu carta está en secreto";
+    $("estado").textContent = "✅ ¡Tu elección está guardada! Nadie verá tu carta hasta que termine el contador.";
   }
 
   function revelarRonda() {
@@ -417,7 +426,7 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
     $("cartaDaebot").textContent = "🤖";
     $("textoJugador").textContent = "Esperando...";
     $("textoDaebot").textContent = "Preparando...";
-    $("segundos").textContent = "9";
+    $("segundos").textContent = "15";
     $("timerBar").style.width = "100%";
     $("timerWrap").classList.remove("urgent");
     $("registro").style.display = "none";
