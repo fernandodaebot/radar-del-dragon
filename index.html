@@ -3,15 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DAEBOT | Piedra, Papel o Tijeras</title>
+<title>DAEBOT | Jajanken · Duelo de Cazadores</title>
 <style>
-:root{--gold:#ffd84d;--gold2:#ffad24;--red:#ff465d;--blue:#35c9ff;--bg:#090b12;--panel:#151a27;--muted:#aab2c4;--line:rgba(255,216,77,.42)}
+:root{--gold:#ffd85a;--gold2:#ffad24;--red:#ff416d;--blue:#38d8ff;--green:#43f28b;--purple:#bd68ff;--bg:#050d12;--panel:#101a24;--muted:#b7c5d1;--line:rgba(255,216,77,.48)}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% -15%,#44301b 0,#171522 34%,#090b12 72%);color:#f7f8fc;font-family:Arial,sans-serif;text-align:center;min-height:100vh}
-header{padding:22px 12px 12px}
-h1{margin:0;color:var(--gold);font-size:clamp(32px,4vw,48px);letter-spacing:3px;text-shadow:0 0 9px #ffad24,0 0 24px rgba(255,70,93,.55)}
-.subtitulo{margin:5px 0 0;color:#d7dbea;font-size:13px;letter-spacing:4px}
-.ranking-panel{width:min(1180px,calc(100% - 32px));margin:12px auto 18px;padding:10px 14px;background:linear-gradient(100deg,rgba(21,26,39,.96),rgba(38,29,32,.96));border:1px solid var(--line);border-radius:14px;box-shadow:0 0 22px rgba(255,174,36,.12)}
+body{margin:0;background:
+radial-gradient(ellipse at 8% 24%,rgba(39,255,126,.22),transparent 28%),
+radial-gradient(ellipse at 93% 22%,rgba(175,61,255,.24),transparent 30%),
+radial-gradient(ellipse at 50% 0,rgba(30,130,155,.23),transparent 44%),
+linear-gradient(180deg,#071b1b 0%,#09121c 48%,#080b14 100%);
+color:#f7f8fc;font-family:Arial,sans-serif;text-align:center;min-height:100vh;position:relative;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.35;background:
+repeating-linear-gradient(115deg,transparent 0 80px,rgba(53,201,255,.055) 81px 82px,transparent 83px 150px),
+radial-gradient(ellipse at 10% 65%,rgba(47,255,126,.13),transparent 35%),
+radial-gradient(ellipse at 90% 65%,rgba(180,70,255,.12),transparent 35%)}
+header{padding:22px 12px 12px;position:relative}header:before{content:"✦";position:absolute;left:calc(50% - 185px);top:27px;color:var(--green);font-size:25px;text-shadow:0 0 16px var(--green)}header:after{content:'✦  ASOCIACIÓN DE CAZADORES  ✦';display:block;margin:7px auto 0;color:#d5c98d;font-size:10px;letter-spacing:3px;text-shadow:0 0 10px rgba(255,216,77,.45)}
+h1{margin:0;color:#f8fbff;font-size:clamp(34px,4.5vw,52px);letter-spacing:4px;font-weight:1000;text-shadow:0 3px 0 #15283b,0 0 10px var(--blue),0 0 24px rgba(255,70,93,.6)}
+.subtitulo{display:inline-block;margin:7px 0 0;padding:5px 24px;color:#fff1b8;font-size:14px;font-weight:900;letter-spacing:4px;background:linear-gradient(90deg,transparent,rgba(141,48,31,.88),transparent);border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);text-shadow:0 0 10px #ff7b22}
+.ranking-panel{width:min(1180px,calc(100% - 32px));margin:12px auto 18px;padding:10px 14px;background:linear-gradient(105deg,rgba(8,30,30,.96),rgba(20,19,38,.96));border:1px solid rgba(255,216,77,.65);border-radius:14px;box-shadow:0 0 22px rgba(54,255,151,.12),inset 0 0 18px rgba(255,216,77,.035)}
 .ranking-panel h2{font-size:16px;margin:0 0 9px;color:var(--gold);letter-spacing:1px}
 .ranking-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;text-align:left}
 .bot-total{margin:9px auto 0;padding:7px 12px;width:max-content;max-width:100%;border:1px solid rgba(255,70,93,.5);border-radius:9px;background:rgba(255,70,93,.1);color:#ff8290;font-size:13px;font-weight:800;letter-spacing:.4px}
@@ -21,28 +30,28 @@ h1{margin:0;color:var(--gold);font-size:clamp(32px,4vw,48px);letter-spacing:3px;
 .paneles{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,820px);gap:22px;justify-content:center;align-items:start;padding:0 18px 22px;max-width:1280px;margin:auto}
 .patrocinio{padding:8px;background:linear-gradient(145deg,rgba(255,216,77,.16),rgba(255,70,93,.08));border:1px solid rgba(255,216,77,.35);border-radius:18px;box-shadow:0 10px 32px rgba(0,0,0,.35)}
 .patrocinio img{display:block;width:100%;max-width:none;border:2px solid var(--gold);border-radius:13px;box-shadow:0 0 18px rgba(255,174,36,.22)}
-.panel{background:linear-gradient(145deg,rgba(31,36,52,.98),rgba(17,20,31,.98));border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:0 12px 34px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.05)}
+.panel{background:linear-gradient(145deg,rgba(10,27,34,.96),rgba(14,15,30,.97) 55%,rgba(29,15,37,.96));border:1px solid rgba(255,216,77,.58);border-radius:18px;padding:15px;box-shadow:0 12px 34px rgba(0,0,0,.48),0 0 25px rgba(54,216,255,.09),inset 0 1px rgba(255,255,255,.07)}
 h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
 .game-panel{min-height:0}.scoreboard{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
-.score{background:linear-gradient(145deg,#101522,#171b27);border:1px solid rgba(53,201,255,.35);border-radius:11px;padding:8px 10px}.score strong{display:block;font-size:clamp(30px,4vw,42px);color:var(--gold);margin:2px 0}.score.bot{border-color:rgba(255,70,93,.45)}.score.bot strong{color:#ff6478}.target{font-size:10px;color:var(--muted);letter-spacing:.5px}
+.score{background:linear-gradient(145deg,rgba(4,34,54,.96),rgba(10,20,37,.98));border:1px solid rgba(56,216,255,.7);border-radius:11px;padding:8px 10px;box-shadow:inset 0 0 16px rgba(56,216,255,.1),0 0 13px rgba(56,216,255,.08)}.score strong{display:block;font-size:clamp(30px,4vw,42px);color:var(--gold);margin:2px 0;text-shadow:0 0 14px rgba(255,216,77,.55)}.score.bot{border-color:rgba(255,65,109,.75);background:linear-gradient(145deg,rgba(57,14,39,.95),rgba(24,13,31,.98));box-shadow:inset 0 0 16px rgba(255,65,109,.11),0 0 13px rgba(255,65,109,.08)}.score.bot strong{color:#ff6478}.target{font-size:10px;color:var(--muted);letter-spacing:.5px}
 .status{min-height:38px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:bold;margin:7px 0}
-.timer-wrap{width:min(420px,100%);margin:0 auto 12px;padding:9px 12px;border:1px solid rgba(53,201,255,.35);border-radius:12px;background:rgba(7,12,22,.72)}.timer-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d7dbea;margin-bottom:7px}.timer-number{font-size:20px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}.timer-track{height:8px;background:#30384b;border-radius:99px;overflow:hidden}.timer-bar{height:100%;width:100%;background:linear-gradient(90deg,#35c9ff,#ffd84d,#ff465d);border-radius:99px;transition:width .25s linear}.timer-wrap.urgent{border-color:var(--red);box-shadow:0 0 16px rgba(255,70,93,.2)}.timer-wrap.urgent .timer-number{color:#ff6478}
+.timer-wrap{width:min(420px,100%);margin:0 auto 12px;padding:9px 12px;border:1px solid rgba(255,216,77,.65);border-radius:12px;background:linear-gradient(100deg,rgba(8,24,34,.95),rgba(28,17,30,.95));box-shadow:0 0 17px rgba(255,216,77,.1)}.timer-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d7dbea;margin-bottom:7px}.timer-number{font-size:20px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}.timer-track{height:8px;background:#30384b;border-radius:99px;overflow:hidden}.timer-bar{height:100%;width:100%;background:linear-gradient(90deg,#39e77f,#ffd84d,#ff8a26,#ff416d);border-radius:99px;transition:width .25s linear}.timer-wrap.urgent{border-color:var(--red);box-shadow:0 0 16px rgba(255,70,93,.2)}.timer-wrap.urgent .timer-number{color:#ff6478}
 .duel{
   position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;
   margin:12px 0 15px;padding:13px;
-  border:1px solid rgba(255,216,77,.48);border-radius:15px;
+  border:1px solid rgba(189,104,255,.78);border-radius:15px;
   background:
     linear-gradient(rgba(8,13,25,.62),rgba(8,13,25,.78)),
     repeating-linear-gradient(0deg,rgba(53,201,255,.075) 0 1px,transparent 1px 34px),
     repeating-linear-gradient(90deg,rgba(53,201,255,.075) 0 1px,transparent 1px 34px),
-    linear-gradient(135deg,#192b3d,#101725 48%,#2b1c2b);
-  box-shadow:inset 0 0 28px rgba(0,0,0,.45),0 0 18px rgba(255,216,77,.08)
+    linear-gradient(135deg,#06352c,#101725 48%,#32143b);
+  box-shadow:inset 0 0 28px rgba(0,0,0,.5),0 0 20px rgba(189,104,255,.15),0 0 14px rgba(67,242,139,.08)
 }
 .duel:before{content:"";position:absolute;left:50%;top:12px;bottom:12px;width:1px;background:linear-gradient(transparent,rgba(255,216,77,.55),transparent)}
 .duel-card{
   position:relative;z-index:1;min-width:0;min-height:150px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
-  padding:12px 8px;border:2px solid rgba(255,216,77,.58);border-radius:9px;
+  padding:12px 8px;border:2px solid rgba(67,242,139,.58);border-radius:9px;
   background:
     linear-gradient(145deg,rgba(24,35,53,.96),rgba(11,16,28,.96));
   box-shadow:inset 0 0 0 3px rgba(255,255,255,.035),0 5px 14px rgba(0,0,0,.35)
@@ -52,22 +61,22 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
 .duel-card .emoji{font-size:clamp(48px,7vw,70px);display:flex;align-items:center;justify-content:center;min-height:76px;filter:drop-shadow(0 5px 7px rgba(0,0,0,.6))}
 .duel-card b{font-size:13px;color:#fff;text-shadow:0 2px 5px #000}
 .bot-hand{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:100%;max-width:225px;margin:3px auto 6px}
-.bot-card{height:45px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,92,111,.55);border-radius:6px;background:linear-gradient(145deg,#542b42,#1d1b2c 70%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.045),0 3px 7px rgba(0,0,0,.35);font-size:21px;color:#ffcc68;transition:transform .25s,opacity .25s,filter .25s,border-color .25s,box-shadow .25s}
-.bot-card.revealed{background:linear-gradient(145deg,#354b68,#172438);border-color:#e8c75a;font-size:25px}
+.bot-card{height:45px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(189,104,255,.8);border-radius:6px;background:repeating-linear-gradient(135deg,#35104d 0 7px,#1b1735 7px 14px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.045),0 3px 7px rgba(0,0,0,.35);font-size:21px;color:#ffcc68;transition:transform .25s,opacity .25s,filter .25s,border-color .25s,box-shadow .25s}
+.bot-card.revealed{background:linear-gradient(145deg,#064b45,#172438);border-color:#e8c75a;font-size:25px}
 .bot-card.chosen{transform:translateY(-7px) scale(1.12);border:2px solid #ffe27a;box-shadow:0 0 15px rgba(255,216,77,.65);filter:brightness(1.25);z-index:2}
 .bot-card.not-chosen{opacity:.62;filter:saturate(.75)}
 .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
 .choice{
   position:relative;overflow:hidden;min-height:94px;
-  background:linear-gradient(155deg,#34435c 0%,#1b263b 55%,#111827 100%);
-  color:#fff;border:2px solid rgba(197,173,111,.48);border-radius:10px;
+  background:linear-gradient(155deg,#154a3e 0%,#172a40 52%,#14132b 100%);
+  color:#fff;border:2px solid rgba(255,216,90,.62);border-radius:10px;
   padding:10px 5px;font-size:13px;font-weight:900;letter-spacing:.6px;
   cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s;
   box-shadow:inset 0 0 0 3px rgba(255,255,255,.035),0 5px 12px rgba(0,0,0,.28)
 }
-.choice:before{content:"";position:absolute;inset:5px;border:1px solid rgba(255,216,77,.18);border-radius:5px;pointer-events:none}
-.choice span{position:relative;z-index:1;display:block;font-size:35px;margin-bottom:5px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.55))}
-.choice:hover:not(:disabled){border-color:var(--gold);transform:translateY(-4px);box-shadow:0 0 18px rgba(255,216,77,.22),0 8px 16px rgba(0,0,0,.35)}.choice.selected{border-color:var(--gold);background:linear-gradient(145deg,#80621d,#392d17);box-shadow:0 0 22px rgba(255,216,77,.55);opacity:1;transform:translateY(-8px) scale(1.07);z-index:2;filter:brightness(1.2)}
+.choice:before{content:"";position:absolute;inset:5px;border:1px solid rgba(67,242,139,.28);border-radius:5px;pointer-events:none}
+.choice span{position:relative;z-index:1;display:block;font-size:35px;margin-bottom:5px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.55))}.choice[data-jugada="piedra"]{box-shadow:inset 0 0 15px rgba(255,165,45,.12),0 5px 12px rgba(0,0,0,.28)}.choice[data-jugada="papel"]{box-shadow:inset 0 0 15px rgba(67,242,139,.13),0 5px 12px rgba(0,0,0,.28)}.choice[data-jugada="tijeras"]{box-shadow:inset 0 0 15px rgba(56,216,255,.13),0 5px 12px rgba(0,0,0,.28)}
+.choice:hover:not(:disabled){border-color:var(--gold);transform:translateY(-4px);box-shadow:0 0 18px rgba(255,216,77,.22),0 8px 16px rgba(0,0,0,.35)}.choice.selected{border-color:var(--gold);background:linear-gradient(145deg,#17683e,#214f47 55%,#38204d);box-shadow:0 0 22px rgba(255,216,77,.55);opacity:1;transform:translateY(-8px) scale(1.07);z-index:2;filter:brightness(1.2)}
 .choice:not(.selected):disabled{opacity:.42;filter:grayscale(.35) brightness(.8);transform:scale(.96)}
 .choice.not-selected{opacity:.58;filter:saturate(.65)}.choice:disabled{opacity:.55;cursor:not-allowed}.choice.selected:disabled{opacity:1}
 .note{color:#b7bfd0;font-size:12px;line-height:1.45;margin:10px 0 0}button.primary{background:linear-gradient(100deg,#e52e4c,#a91432);color:white;border:1px solid rgba(255,255,255,.2);border-radius:9px;padding:11px 19px;font-size:15px;font-weight:bold;cursor:pointer;box-shadow:0 5px 15px rgba(200,25,55,.22)}button.primary:hover{filter:brightness(1.15)}button:disabled{opacity:.5;cursor:not-allowed}
@@ -79,11 +88,11 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
 <body>
 <header>
   <h1>🤖 DAEBOT</h1>
-  <p class="subtitulo">PIEDRA · PAPEL · TIJERAS</p>
+  <p class="subtitulo">JAJANKEN · DUELO DE CAZADORES</p>
 </header>
 
   <aside class="panel ranking-panel">
-    <h2>🏆 TOP JUGADORES</h2>
+    <h2>🏆 RANKING DE CAZADORES</h2>
     <div class="ranking-list" id="ranking"><div class="rank-row">Cargando clasificación...</div></div>
     <div class="bot-total" id="daebotTotal">🤖 DAEBOT · 0 pts</div>
   </aside>
@@ -94,7 +103,7 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
   </aside>
 
   <section class="panel game-panel">
-    <h2>⚔️ DESAFÍA A DAEBOT</h2>
+    <h2>✦ DUELO DE HABILIDAD ✦</h2>
     <div class="scoreboard">
       <div class="score"><span>JUGADOR</span><strong id="puntosJugador">0</strong><span class="target">META: 10 VICTORIAS</span></div>
       <div class="score bot"><span>DAEBOT</span><strong id="puntosDaebot">0</strong><span class="target">META: 10 VICTORIAS</span></div>
@@ -104,7 +113,7 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
     <div class="duel">
       <div class="duel-card"><small>TU JUGADA</small><span class="emoji" id="cartaJugador">❔</span><b id="textoJugador">Esperando...</b></div>
       <div class="duel-card bot-side">
-        <small>DAEBOT</small>
+        <small>DAEBOT · RIVAL</small>
         <div class="bot-hand" id="botHand" aria-label="Tres cartas ocultas de DAEBOT">
           <div class="bot-card" data-bot-card="piedra">🔒</div>
           <div class="bot-card" data-bot-card="papel">🔒</div>
@@ -137,7 +146,7 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
 
 </main>
 
-<footer>DAEBOT · Campeonato de Piedra, Papel o Tijeras</footer>
+<footer>DAEBOT · JAJANKEN · DESAFÍO DE CAZADORES</footer>
 
 <audio id="musicaFondo" loop>
   <source src="sonido.mp3" type="audio/mpeg">
