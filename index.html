@@ -80,7 +80,30 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
 .choice:not(.selected):disabled{opacity:.42;filter:grayscale(.35) brightness(.8);transform:scale(.96)}
 .choice.not-selected{opacity:.58;filter:saturate(.65)}.choice:disabled{opacity:.55;cursor:not-allowed}.choice.selected:disabled{opacity:1}
 .note{color:#b7bfd0;font-size:12px;line-height:1.45;margin:10px 0 0}button.primary{background:linear-gradient(100deg,#e52e4c,#a91432);color:white;border:1px solid rgba(255,255,255,.2);border-radius:9px;padding:11px 19px;font-size:15px;font-weight:bold;cursor:pointer;box-shadow:0 5px 15px rgba(200,25,55,.22)}button.primary:hover{filter:brightness(1.15)}button:disabled{opacity:.5;cursor:not-allowed}
-.form-wrap{display:none;margin-top:14px;text-align:left;background:#101522;border:1px solid var(--gold);border-radius:12px;padding:13px}.form-wrap h3{text-align:center;color:var(--gold);margin:0 0 8px}.form-wrap p{text-align:center;color:#ccc;font-size:13px}.form-wrap input{display:block;width:100%;padding:11px;margin:8px 0;border:1px solid #596174;border-radius:8px;background:#eef1f7;color:#111;font-size:15px}.message{min-height:20px;color:var(--gold);font-size:13px;text-align:center;margin-top:8px}footer{color:#737d91;padding:10px;font-size:11px}
+
+.surrender-btn{display:block;margin:14px auto 4px;padding:10px 30px;min-width:190px;border:2px solid #ff8294;border-radius:8px;background:linear-gradient(145deg,#a91d3d,#4c1028);color:#fff;font-size:14px;font-weight:1000;letter-spacing:1.5px;cursor:pointer;box-shadow:0 0 16px rgba(255,65,109,.28),inset 0 0 0 2px rgba(255,255,255,.08);clip-path:polygon(7% 0,93% 0,100% 50%,93% 100%,7% 100%,0 50%);transition:.2s}
+.surrender-btn:hover{transform:translateY(-2px);filter:brightness(1.2);box-shadow:0 0 24px rgba(255,65,109,.5)}
+.form-wrap{display:none;position:fixed;inset:0;z-index:1000;overflow-y:auto;padding:22px 14px;align-items:center;justify-content:center;background:rgba(2,7,13,.84);backdrop-filter:blur(8px);text-align:left}
+.hunter-modal{position:relative;width:min(590px,100%);margin:auto;padding:24px 22px 18px;color:#17202a;border:5px double #9a6a19;border-radius:17px;background:radial-gradient(circle at 50% 0,rgba(255,255,255,.9),transparent 48%),linear-gradient(135deg,#f8e9c7,#d9c18e 48%,#f7e8c5);box-shadow:0 0 0 2px #ffe58a,0 0 28px rgba(255,204,68,.45),0 25px 80px rgba(0,0,0,.7);clip-path:polygon(0 3%,3% 0,97% 0,100% 3%,100% 97%,97% 100%,3% 100%,0 97%)}
+.hunter-modal:before{content:"";position:absolute;inset:8px;border:1px solid rgba(115,76,20,.55);border-radius:10px;pointer-events:none}
+.modal-emblem{width:58px;height:58px;display:grid;place-items:center;margin:-4px auto 8px;border:3px solid #f7d76d;border-radius:50%;background:linear-gradient(145deg,#101d31,#351c48);color:#fff;font-family:Georgia,serif;font-size:23px;font-weight:bold;text-shadow:0 0 9px #ff4f75;box-shadow:0 0 0 3px #7d571b,0 0 16px #d4a82e}
+.modal-kicker{text-align:center;color:#72501b;font-size:10px;font-weight:900;letter-spacing:2px}
+.hunter-modal h3{text-align:center;margin:8px 0 14px;padding:9px 5px;color:#fff;font-size:clamp(20px,4vw,27px);letter-spacing:1px;background:linear-gradient(90deg,#3c1729,#811c35,#3c1729);border-top:2px solid #edca68;border-bottom:2px solid #edca68;text-shadow:0 2px 4px #111}
+.modal-score{display:grid;grid-template-columns:1fr 44px 1fr;align-items:center;gap:7px;margin:10px 0;padding:9px;border:1px solid #b18a3a;border-radius:10px;background:rgba(255,255,255,.58)}
+.modal-score-player,.modal-score-bot{padding:8px 5px;border-radius:8px;text-align:center;color:#fff}
+.modal-score-player{background:linear-gradient(145deg,#07558a,#09284c);border:2px solid #5edaff}
+.modal-score-bot{background:linear-gradient(145deg,#8c1736,#3d1027);border:2px solid #ff8aa0}
+.modal-score small{display:block;font-size:10px;font-weight:900;letter-spacing:1px}
+.modal-score strong{display:block;font-size:36px;line-height:1.15;color:#ffdc4d;text-shadow:0 2px 5px #000}
+.modal-vs{font-weight:1000;font-size:19px;color:#7c172d;text-shadow:0 1px #fff}
+.modal-reward{margin:12px 0;padding:13px 15px;text-align:center;color:#fff;font-size:16px;font-weight:900;line-height:1.35;border:2px solid #b58b29;border-radius:8px;background:linear-gradient(100deg,#073d2b,#12633e,#073d2b);box-shadow:inset 0 0 15px rgba(255,221,89,.16);text-shadow:0 2px 3px #000}
+.hunter-modal label{display:block;margin:11px 0 5px;color:#473316;font-size:11px;font-weight:1000;letter-spacing:1.1px}
+.hunter-modal input{display:block;width:100%;padding:12px 13px;margin:0;border:2px solid #96702c;border-radius:7px;background:#fffaf0;color:#1a2230;font-size:16px;box-shadow:inset 0 2px 5px rgba(0,0,0,.1)}
+.hunter-modal input:focus{outline:3px solid rgba(45,185,112,.35);border-color:#247c4a}
+.modal-submit{display:block;width:100%;margin-top:17px!important;padding:13px!important;border:2px solid #f8db70!important;border-radius:8px!important;background:linear-gradient(100deg,#07552f,#138348,#07552f)!important;color:#fff!important;font-size:16px!important;letter-spacing:.8px;box-shadow:0 0 17px rgba(30,179,90,.35)!important}
+.modal-privacy{text-align:center;margin-top:12px;color:#604c2c;font-size:11px;font-weight:800}
+#mensajeRegistro{color:#245c39;font-weight:900}
+.form-wrap h3{text-align:center;color:var(--gold);margin:0 0 8px}.form-wrap p{text-align:center;color:#ccc;font-size:13px}.form-wrap input{display:block;width:100%;padding:11px;margin:8px 0;border:1px solid #596174;border-radius:8px;background:#eef1f7;color:#111;font-size:15px}.message{min-height:20px;color:var(--gold);font-size:13px;text-align:center;margin-top:8px}footer{color:#737d91;padding:10px;font-size:11px}
 @media(max-width:850px){.ranking-list{grid-template-columns:repeat(3,minmax(0,1fr))}.paneles{grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:14px}.patrocinio{grid-column:1}.game-panel{grid-column:2}}
 @media(max-width:620px){header{padding-top:18px}.ranking-panel{width:calc(100% - 20px);margin:10px auto 14px}.ranking-list{display:flex;overflow-x:auto;padding-bottom:4px}.rank-row{min-width:150px}.paneles{display:flex;flex-direction:column;align-items:stretch;padding:0 10px 18px}.patrocinio{order:1;max-width:100%;padding:6px}.patrocinio img{max-width:none}.game-panel{order:2}.game-panel{min-height:0}.choice{font-size:12px;min-height:84px}.choice span{font-size:29px}.duel{gap:7px;padding:8px}.duel-card{min-height:130px;padding:8px 4px}.score{padding:8px 5px}.score strong{font-size:32px}}
 </style>
@@ -128,17 +151,31 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
       <button class="choice" data-jugada="papel"><span>✋</span>PAPEL</button>
       <button class="choice" data-jugada="tijeras"><span>✌️</span>TIJERAS</button>
     </div>
+    <button class="surrender-btn" id="rendirseBtn" type="button">⚑ RENDIRTE</button>
     <p class="note">Tienes 15 segundos para elegir. Si necesitas más tiempo, el contador llegará a cero y esperará tu elección. DAEBOT elige después de 6 segundos; las cartas se revelan cuando ambos han elegido y el contador terminó. El primero en llegar a 10 gana; al registrar la partida se acumulan los puntos de ambos. Los empates no suman.</p>
 
-    <div class="form-wrap" id="registro">
-      <h3>🏁 REGISTRA EL RESULTADO DE LA PARTIDA</h3>
-      <p>Ganes o pierdas, registra tu celular para sumar tus victorias de esta partida. DAEBOT también acumulará sus puntos. Tu celular identifica tu cuenta y no se mostrará públicamente.</p>
-      <form id="formRegistro">
-        <input id="nombre" type="text" maxlength="40" placeholder="Tu nombre" required>
-        <input id="celular" type="tel" inputmode="tel" maxlength="20" placeholder="Número de celular" required>
-        <button class="primary" id="guardarBtn" type="submit">GUARDAR MIS PUNTOS</button>
-      </form>
-      <div class="message" id="mensajeRegistro"></div>
+    <div class="form-wrap" id="registro" role="dialog" aria-modal="true" aria-labelledby="registroTitulo">
+      <div class="hunter-modal">
+        <div class="modal-emblem">ⅩⅩ</div>
+        <div class="modal-kicker">ASOCIACIÓN DE CAZADORES · INFORME OFICIAL</div>
+        <h3 id="registroTitulo">✦ RESULTADO DEL DUELO ✦</h3>
+        <div class="modal-score">
+          <div class="modal-score-player"><small>TUS PUNTOS</small><strong id="resumenPuntosJugador">0</strong></div>
+          <div class="modal-vs">VS</div>
+          <div class="modal-score-bot"><small>DAEBOT</small><strong id="resumenPuntosDaebot">10</strong></div>
+        </div>
+        <p class="modal-reward" id="mensajePuntos">Tus puntos de esta partida se sumarán al Ranking de Cazadores.</p>
+        <form id="formRegistro">
+          <label for="nombre">✧ ALIAS DE CAZADOR</label>
+          <input id="nombre" type="text" maxlength="40" placeholder="Escribe tu alias..." required>
+          <label for="celular">✧ NÚMERO DE CELULAR</label>
+          <input id="celular" type="tel" inputmode="tel" maxlength="20" placeholder="Tu número de celular" required>
+          <button class="primary modal-submit" id="guardarBtn" type="submit">✦ REGISTRAR MIS PUNTOS ✦</button>
+        </form>
+        <div class="message" id="mensajeRegistro"></div>
+        <div class="modal-privacy">🔒 Tu celular identifica tu cuenta y no se mostrará en el ranking público.</div>
+        <button class="primary" id="nuevaPartidaModal" type="button" style="display:none;width:100%;margin-top:12px">⚔️ NUEVO DUELO</button>
+      </div>
     </div>
     <div class="message" id="mensajePartida"></div>
     <button class="primary" id="nuevaPartida" style="display:none;margin-top:12px">JUGAR OTRA PARTIDA</button>
@@ -450,13 +487,20 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
     if (siguienteTurno !== null) { clearTimeout(siguienteTurno); siguienteTurno = null; }
     bloquearBotones(true);
 
-    if (puntosJugador === 10) {
+    if (puntosJugador >= 10) {
       $("estado").textContent = "🏆 ¡DERROTASTE A DAEBOT!";
     } else {
       $("estado").textContent = "🤖 DAEBOT GANÓ ESTA PARTIDA";
     }
-    $("registro").style.display = "block";
-    $("mensajePartida").textContent = "Resultado: tú " + puntosJugador + " puntos · DAEBOT " + puntosDaebot + " puntos. Registra tu celular para guardar ambos acumulados.";
+    $("resumenPuntosJugador").textContent = puntosJugador;
+    $("resumenPuntosDaebot").textContent = puntosDaebot;
+    if (puntosJugador > 0) {
+      $("mensajePuntos").textContent = "¡Obtuviste " + puntosJugador + " puntos! Se sumarán a tu cuenta del Ranking de Cazadores al registrar tu alias y celular.";
+    } else {
+      $("mensajePuntos").textContent = "Esta vez no conseguiste puntos, pero puedes registrar tu alias para identificar tu cuenta. DAEBOT suma " + puntosDaebot + " puntos en esta partida.";
+    }
+    $("registro").style.display = "flex";
+    $("mensajePartida").textContent = "Partida finalizada. Registra el resultado para guardar los puntos.";
   }
 
   $("formRegistro").addEventListener("submit", event => {
@@ -496,6 +540,7 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
       $("mensajeRegistro").textContent = "✅ ¡Tus " + puntosJugador + " puntos y los " + puntosDaebot + " puntos de DAEBOT fueron registrados!";
       $("formRegistro").style.display = "none";
       $("nuevaPartida").style.display = "inline-block";
+      $("nuevaPartidaModal").style.display = "block";
       cargarRanking();
     })
     .catch(error => {
@@ -533,6 +578,7 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
     $("mensajeRegistro").textContent = "";
     $("mensajePartida").textContent = "";
     $("nuevaPartida").style.display = "none";
+    $("nuevaPartidaModal").style.display = "none";
     iniciarTurno();
   }
 
@@ -544,7 +590,20 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
     });
   });
 
+  $("rendirseBtn").addEventListener("click", () => {
+    if (partidaTerminada) return;
+    if (siguienteTurno !== null) { clearTimeout(siguienteTurno); siguienteTurno = null; }
+    detenerTemporizador();
+    if (temporizadorDaebot !== null) { clearTimeout(temporizadorDaebot); temporizadorDaebot = null; }
+    // Rendirse entrega la partida a DAEBOT y completa sus diez victorias.
+    puntosDaebot = 10;
+    actualizarMarcador();
+    $("estado").textContent = "🏳️ Te has rendido. ¡DAEBOT gana el duelo!";
+    terminarPartida();
+  });
+
   $("nuevaPartida").addEventListener("click", reiniciarPartida);
+  $("nuevaPartidaModal").addEventListener("click", reiniciarPartida);
 
   cargarRanking();
   setInterval(cargarRanking, 15000);
