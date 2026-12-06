@@ -598,22 +598,25 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
   });
 
   $("rendirseBtn").addEventListener("click", () => {
-    if (partidaTerminada) return;
+    // Comprobar que el encuentro sigue activo ANTES de detener el temporizador.
+    if (!turnoActivo || partidaTerminada) return;
+
     if (siguienteTurno !== null) { clearTimeout(siguienteTurno); siguienteTurno = null; }
     detenerTemporizador();
     if (temporizadorDaebot !== null) { clearTimeout(temporizadorDaebot); temporizadorDaebot = null; }
-    // Cada rendición cuenta como una sola victoria de ronda para DAEBOT.
-    if (!turnoActivo || partidaTerminada) return;
-    detenerTemporizador();
-    if (temporizadorDaebot !== null) { clearTimeout(temporizadorDaebot); temporizadorDaebot = null; }
+
+    // Rendirse cede solamente este encuentro: DAEBOT suma un punto.
     puntosDaebot++;
     actualizarMarcador();
-    $("estado").textContent = "🏳️ Te rendiste en esta ronda. DAEBOT suma 1 punto.";
+    $("estado").textContent = "🏳️ Encuentro abandonado. DAEBOT suma 1 punto.";
+
+    // La partida termina únicamente cuando alguno alcanza los 10 puntos.
     if (puntosDaebot >= 10) {
       terminarPartida();
       return;
     }
-    // Se limpia la selección de esta ronda y continúa la partida.
+
+    // Se prepara el siguiente encuentro conservando ambos marcadores.
     jugadaPreparadaDaebot = null;
     jugadaElegidaJugador = null;
     daebotYaEligio = false;
@@ -621,10 +624,13 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
     bloquearBotones(true);
     actualizarManoDaebot(false);
     $("cartaJugador").textContent = "❔";
-    $("textoJugador").textContent = "Ronda abandonada";
+    $("textoJugador").textContent = "Preparando siguiente encuentro";
     $("cartaDaebot").textContent = "🤖";
     $("textoDaebot").textContent = "Punto para DAEBOT";
-    siguienteTurno = setTimeout(iniciarTurno, 1200);
+    siguienteTurno = setTimeout(() => {
+      siguienteTurno = null;
+      iniciarTurno();
+    }, 1200);
   });
 
   $("nuevaPartida").addEventListener("click", reiniciarPartida);
