@@ -22,7 +22,7 @@ h1{margin:0;color:#f8fbff;font-size:clamp(34px,4.5vw,52px);letter-spacing:4px;fo
 .subtitulo{display:inline-block;margin:7px 0 0;padding:5px 24px;color:#fff1b8;font-size:14px;font-weight:900;letter-spacing:4px;background:linear-gradient(90deg,transparent,rgba(141,48,31,.88),transparent);border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);text-shadow:0 0 10px #ff7b22}
 .ranking-panel{width:min(1180px,calc(100% - 32px));margin:12px auto 18px;padding:10px 14px;background:linear-gradient(105deg,rgba(8,30,30,.96),rgba(20,19,38,.96));border:1px solid rgba(255,216,77,.65);border-radius:14px;box-shadow:0 0 22px rgba(54,255,151,.12),inset 0 0 18px rgba(255,216,77,.035)}
 .ranking-panel h2{font-size:16px;margin:0 0 9px;color:var(--gold);letter-spacing:1px}
-.ranking-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;text-align:left}
+.ranking-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;text-align:left;max-height:172px;overflow-y:auto;overflow-x:hidden;padding-right:5px;scrollbar-width:thin;scrollbar-color:var(--gold) rgba(255,255,255,.08)}
 .bot-total{margin:9px auto 0;padding:7px 12px;width:max-content;max-width:100%;border:1px solid rgba(255,70,93,.5);border-radius:9px;background:rgba(255,70,93,.1);color:#ff8290;font-size:13px;font-weight:800;letter-spacing:.4px}
 .rank-row{display:flex;justify-content:space-between;align-items:center;gap:7px;min-width:0;padding:9px 10px;border:1px solid rgba(255,255,255,.09);border-radius:8px;background:linear-gradient(110deg,#252b3b,#1b202c);font-size:13px}
 .rank-row:first-child{border-color:#f3c844;box-shadow:inset 0 0 12px rgba(255,216,77,.09)}
@@ -106,8 +106,8 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
 .modal-privacy{text-align:center;margin-top:12px;color:#604c2c;font-size:11px;font-weight:800}
 #mensajeRegistro{color:#245c39;font-weight:900}
 .form-wrap h3{text-align:center;color:var(--gold);margin:0 0 8px}.form-wrap p{text-align:center;color:#ccc;font-size:13px}.form-wrap input{display:block;width:100%;padding:11px;margin:8px 0;border:1px solid #596174;border-radius:8px;background:#eef1f7;color:#111;font-size:15px}.message{min-height:20px;color:var(--gold);font-size:13px;text-align:center;margin-top:8px}footer{color:#737d91;padding:10px;font-size:11px}
-@media(max-width:850px){.ranking-list{grid-template-columns:repeat(3,minmax(0,1fr))}.paneles{grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:14px}.patrocinio{grid-column:1}.game-panel{grid-column:2}}
-@media(max-width:620px){header{padding-top:18px}.ranking-panel{width:calc(100% - 20px);margin:10px auto 14px}.ranking-list{display:flex;overflow-x:auto;padding-bottom:4px}.rank-row{min-width:150px}.paneles{display:flex;flex-direction:column;align-items:stretch;padding:0 10px 18px}.patrocinio{order:1;max-width:100%;padding:6px}.patrocinio img{max-width:none}.game-panel{order:2}.game-panel{min-height:0}.choice{font-size:12px;min-height:84px}.choice span{font-size:29px}.duel{gap:7px;padding:8px}.duel-card{min-height:130px;padding:8px 4px}.score{padding:8px 5px}.score strong{font-size:32px}}
+@media(max-width:850px){.ranking-list{grid-template-columns:repeat(3,minmax(0,1fr));max-height:307px}.paneles{grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:14px}.patrocinio{grid-column:1}.game-panel{grid-column:2}}
+@media(max-width:620px){header{padding-top:18px}.ranking-panel{width:calc(100% - 20px);margin:10px auto 14px}.ranking-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:442px;overflow-y:auto;overflow-x:hidden;padding-bottom:4px}.rank-row{min-width:0}.paneles{display:flex;flex-direction:column;align-items:stretch;padding:0 10px 18px}.patrocinio{order:1;max-width:100%;padding:6px}.patrocinio img{max-width:none}.game-panel{order:2}.game-panel{min-height:0}.choice{font-size:12px;min-height:84px}.choice span{font-size:29px}.duel{gap:7px;padding:8px}.duel-card{min-height:130px;padding:8px 4px}.score{padding:8px 5px}.score strong{font-size:32px}}
 </style>
 </head>
 <body>
@@ -226,7 +226,7 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
   const botones = Array.from(document.querySelectorAll(".choice"));
 
   function cargarRanking() {
-    fetch(API_URL + "?accion=ranking")
+    fetch(API_URL + "?accion=rankingDaebot")
       .then(r => {
         if (!r.ok) throw new Error("No se pudo consultar el ranking");
         return r.json();
@@ -234,18 +234,24 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
       .then(data => {
         const contenedor = $("ranking");
         contenedor.replaceChildren();
-        const lista = Array.isArray(data) ? data : (Array.isArray(data.ranking) ? data.ranking : []);
+        const listaRecibida = Array.isArray(data) ? data : (Array.isArray(data.ranking) ? data.ranking : []);
         if (!Array.isArray(data) && Number.isFinite(Number(data.puntosDaebot))) {
           puntosDaebotGlobales = Number(data.puntosDaebot);
         }
         $("daebotTotal").textContent = "🤖 DAEBOT · " + puntosDaebotGlobales + " pts";
 
+        // Solo aparecen cazadores que ya consiguieron al menos un punto.
+        // Se muestran todos: al superar el espacio visible, la lista se desplaza.
+        const lista = listaRecibida
+          .filter(jugador => Number(jugador.puntos || 0) > 0)
+          .sort((a, b) => Number(b.puntos || 0) - Number(a.puntos || 0));
+
         if (lista.length === 0) {
-          contenedor.textContent = "Todavía no hay jugadores.";
+          contenedor.textContent = "Aún no hay cazadores con puntos.";
           return;
         }
 
-        lista.slice(0, 20).forEach((jugador, indice) => {
+        lista.forEach((jugador, indice) => {
           const fila = document.createElement("div");
           fila.className = "rank-row";
 
