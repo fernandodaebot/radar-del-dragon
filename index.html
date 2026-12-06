@@ -99,7 +99,9 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
 .modal-reward{margin:12px 0;padding:13px 15px;text-align:center;color:#fff;font-size:16px;font-weight:900;line-height:1.35;border:2px solid #b58b29;border-radius:8px;background:linear-gradient(100deg,#073d2b,#12633e,#073d2b);box-shadow:inset 0 0 15px rgba(255,221,89,.16);text-shadow:0 2px 3px #000}
 .hunter-modal label{display:block;margin:11px 0 5px;color:#473316;font-size:11px;font-weight:1000;letter-spacing:1.1px}
 .hunter-modal input{display:block;width:100%;padding:12px 13px;margin:0;border:2px solid #96702c;border-radius:7px;background:#fffaf0;color:#1a2230;font-size:16px;box-shadow:inset 0 2px 5px rgba(0,0,0,.1)}
-.hunter-modal input:focus{outline:3px solid rgba(45,185,112,.35);border-color:#247c4a}
+.hunter-modal input:focus,.hunter-modal textarea:focus{outline:3px solid rgba(45,185,112,.35);border-color:#247c4a}
+.hunter-modal textarea{display:block;width:100%;min-height:76px;padding:11px 13px;margin:0;border:2px solid #96702c;border-radius:7px;background:#fffaf0;color:#1a2230;font:14px Arial,sans-serif;resize:vertical}
+.hunter-modal textarea::placeholder{color:#7e8792}
 .modal-submit{display:block;width:100%;margin-top:17px!important;padding:13px!important;border:2px solid #f8db70!important;border-radius:8px!important;background:linear-gradient(100deg,#07552f,#138348,#07552f)!important;color:#fff!important;font-size:16px!important;letter-spacing:.8px;box-shadow:0 0 17px rgba(30,179,90,.35)!important}
 .modal-privacy{text-align:center;margin-top:12px;color:#604c2c;font-size:11px;font-weight:800}
 #mensajeRegistro{color:#245c39;font-weight:900}
@@ -170,6 +172,8 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
           <input id="nombre" type="text" maxlength="40" placeholder="Escribe tu alias..." required>
           <label for="celular">✧ NÚMERO DE CELULAR</label>
           <input id="celular" type="tel" inputmode="tel" maxlength="20" placeholder="Tu número de celular" required>
+          <label for="mensajeDaebot">✧ MENSAJE PARA DAEBOT <span style="font-weight:500;letter-spacing:0">(OPCIONAL)</span></label>
+          <textarea id="mensajeDaebot" maxlength="300" rows="3" placeholder="Escribe un mensaje para DAEBOT..."></textarea>
           <button class="primary modal-submit" id="guardarBtn" type="submit">✦ REGISTRAR MIS PUNTOS ✦</button>
         </form>
         <div class="message" id="mensajeRegistro"></div>
@@ -509,6 +513,7 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
 
     const nombre = $("nombre").value.trim();
     const celular = $("celular").value.replace(/[^\d+]/g, "");
+    const mensajeDaebot = $("mensajeDaebot").value.trim();
 
     if (nombre.length < 2 || celular.replace(/\D/g, "").length < 7) {
       $("mensajeRegistro").textContent = "Revisa tu nombre y número de celular.";
@@ -527,7 +532,8 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
         nombre: nombre,
         celular: celular,
         puntosJugador: puntosJugador,
-        puntosDaebot: puntosDaebot
+        puntosDaebot: puntosDaebot,
+        mensajeDaebot: mensajeDaebot
       })
     })
     .then(r => r.json())
@@ -539,6 +545,7 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
       puntoGuardado = true;
       $("mensajeRegistro").textContent = "✅ ¡Tus " + puntosJugador + " puntos y los " + puntosDaebot + " puntos de DAEBOT fueron registrados!";
       $("formRegistro").style.display = "none";
+      $("mensajeDaebot").value = "";
       $("nuevaPartida").style.display = "inline-block";
       $("nuevaPartidaModal").style.display = "block";
       cargarRanking();
@@ -595,11 +602,29 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
     if (siguienteTurno !== null) { clearTimeout(siguienteTurno); siguienteTurno = null; }
     detenerTemporizador();
     if (temporizadorDaebot !== null) { clearTimeout(temporizadorDaebot); temporizadorDaebot = null; }
-    // Rendirse entrega la partida a DAEBOT y completa sus diez victorias.
-    puntosDaebot = 10;
+    // Cada rendición cuenta como una sola victoria de ronda para DAEBOT.
+    if (!turnoActivo || partidaTerminada) return;
+    detenerTemporizador();
+    if (temporizadorDaebot !== null) { clearTimeout(temporizadorDaebot); temporizadorDaebot = null; }
+    puntosDaebot++;
     actualizarMarcador();
-    $("estado").textContent = "🏳️ Te has rendido. ¡DAEBOT gana el duelo!";
-    terminarPartida();
+    $("estado").textContent = "🏳️ Te rendiste en esta ronda. DAEBOT suma 1 punto.";
+    if (puntosDaebot >= 10) {
+      terminarPartida();
+      return;
+    }
+    // Se limpia la selección de esta ronda y continúa la partida.
+    jugadaPreparadaDaebot = null;
+    jugadaElegidaJugador = null;
+    daebotYaEligio = false;
+    tiempoTerminado = false;
+    bloquearBotones(true);
+    actualizarManoDaebot(false);
+    $("cartaJugador").textContent = "❔";
+    $("textoJugador").textContent = "Ronda abandonada";
+    $("cartaDaebot").textContent = "🤖";
+    $("textoDaebot").textContent = "Punto para DAEBOT";
+    siguienteTurno = setTimeout(iniciarTurno, 1200);
   });
 
   $("nuevaPartida").addEventListener("click", reiniciarPartida);
