@@ -206,11 +206,11 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
 
   <section class="patrocinio-inferior" aria-label="Patrocinadores inferiores">
     <div class="grupo-patrocinadores grupo-horizontales" aria-label="Patrocinadores horizontales">
-      <h3>✦ PATROCINADORES ✦</h3>
+      <h3>✦ PUNTOS DE VENTA DE ENTRADAS ✦</h3>
       <div class="rejilla-horizontales"></div>
     </div>
     <div class="grupo-patrocinadores grupo-verticales" aria-label="Carteles patrocinadores">
-      <h3>✦ EVENTOS Y ANUNCIOS ✦</h3>
+      <h3>✦ EVENTOS Y ACTIVIDADES ✦</h3>
       <div class="rejilla-verticales"></div>
     </div>
     <div class="imagenes-patrocinadores-fuente" hidden>
@@ -785,7 +785,7 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
     }
   });
 
-  document.querySelectorAll(".patrocinio img").forEach((img) => {
+  document.querySelectorAll(".patrocinio-lateral img, .patrocinio-inferior img").forEach((img) => {
     img.addEventListener("click", () => {
       imagenAmpliada.src = img.src;
       imagenAmpliada.alt = img.alt;
