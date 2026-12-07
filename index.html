@@ -222,6 +222,8 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
       <img src="patrocinadores/08.jpg" alt="Patrocinador 08" loading="eager">
       <img src="patrocinadores/09.jpg" alt="Patrocinador 09" loading="eager">
       <img src="patrocinadores/10.jpg" alt="Patrocinador 10" loading="lazy">
+      <img src="patrocinadores/11.jpg" alt="Patrocinador 11" loading="eager">
+      <img src="patrocinadores/12.jpg" alt="Patrocinador 12" loading="eager">
     </div>
   </section>
 
@@ -771,7 +773,7 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
       const numero = Number(alt.slice(-2));
       if (numero >= 1 && numero <= 2) {
         lateralSponsors.appendChild(img);
-      } else if (numero >= 3 && numero <= 6) {
+      } else if ((numero >= 3 && numero <= 6) || numero === 11 || numero === 12) {
         verticalSponsors.appendChild(img);
       } else if (numero >= 7 && numero <= 10) {
         horizontalSponsors.appendChild(img);
