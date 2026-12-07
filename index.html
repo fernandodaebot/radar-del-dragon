@@ -30,7 +30,7 @@ h1{margin:0;color:#f8fbff;font-size:clamp(34px,4.5vw,52px);letter-spacing:4px;fo
 .paneles{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,820px);gap:22px;justify-content:center;align-items:start;padding:0 18px 22px;max-width:1280px;margin:auto}
 .patrocinio{padding:8px;background:linear-gradient(145deg,rgba(255,216,77,.16),rgba(255,70,93,.08));border:1px solid rgba(255,216,77,.35);border-radius:18px;box-shadow:0 10px 32px rgba(0,0,0,.35);display:grid;gap:10px;align-content:start}
 .patrocinio-lateral{grid-column:1;grid-row:1;grid-template-columns:1fr}
-.patrocinio-inferior{grid-column:2;grid-row:2;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:-4px}
+.columna-juego{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:8px;min-width:0}.patrocinio-inferior{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:0}
 .patrocinio img{display:block;width:100%;max-width:none;border:2px solid var(--gold);border-radius:13px;box-shadow:0 0 18px rgba(255,174,36,.22);cursor:zoom-in;transition:transform .18s,filter .18s}
 .patrocinio img:hover{filter:brightness(1.08)}
 .patrocinio-inferior img{max-height:180px;object-fit:contain;background:rgba(0,0,0,.2)}
@@ -114,8 +114,8 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
 .modal-privacy{text-align:center;margin-top:12px;color:#604c2c;font-size:11px;font-weight:800}
 #mensajeRegistro{color:#245c39;font-weight:900}
 .form-wrap h3{text-align:center;color:var(--gold);margin:0 0 8px}.form-wrap p{text-align:center;color:#ccc;font-size:13px}.form-wrap input{display:block;width:100%;padding:11px;margin:8px 0;border:1px solid #596174;border-radius:8px;background:#eef1f7;color:#111;font-size:15px}.message{min-height:20px;color:var(--gold);font-size:13px;text-align:center;margin-top:8px}footer{color:#737d91;padding:10px;font-size:11px}
-@media(max-width:850px){.ranking-list{grid-template-columns:repeat(3,minmax(0,1fr));max-height:307px}.paneles{grid-template-columns:minmax(190px,260px) minmax(0,1fr);gap:14px}.patrocinio-inferior{grid-template-columns:repeat(5,minmax(0,1fr))}.patrocinio-inferior img{max-height:130px}}
-@media(max-width:620px){header{padding-top:18px}.ranking-panel{width:calc(100% - 20px);margin:10px auto 14px}.ranking-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:442px;overflow-y:auto;overflow-x:hidden;padding-bottom:4px}.rank-row{min-width:0}.paneles{display:flex;flex-direction:column;align-items:stretch;padding:0 10px 18px}.patrocinio-lateral{grid-column:1;grid-row:1;order:1;max-width:100%;padding:6px;grid-template-columns:repeat(2,minmax(0,1fr))}.patrocinio-inferior{grid-column:1;grid-row:3;order:3;max-width:100%;padding:6px;grid-template-columns:repeat(3,minmax(0,1fr))}.patrocinio-inferior img{max-height:150px}.patrocinio-lateral img{max-width:none}.game-panel{grid-column:1;grid-row:2;order:2}.game-panel{min-height:0}.choice{font-size:12px;min-height:84px}.choice span{font-size:29px}.duel{gap:7px;padding:8px}.duel-card{min-height:130px;padding:8px 4px}.score{padding:8px 5px}.score strong{font-size:32px}}
+@media(max-width:850px){.ranking-list{grid-template-columns:repeat(3,minmax(0,1fr));max-height:307px}.paneles{grid-template-columns:minmax(190px,260px) minmax(0,1fr);gap:14px}.columna-juego{grid-column:2;grid-row:1;gap:8px}.patrocinio-inferior{grid-template-columns:repeat(5,minmax(0,1fr))}.patrocinio-inferior img{max-height:130px}}
+@media(max-width:620px){header{padding-top:18px}.ranking-panel{width:calc(100% - 20px);margin:10px auto 14px}.ranking-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:442px;overflow-y:auto;overflow-x:hidden;padding-bottom:4px}.rank-row{min-width:0}.paneles{display:flex;flex-direction:column;align-items:stretch;padding:0 10px 18px}.patrocinio-lateral{grid-column:1;grid-row:1;order:1;max-width:100%;padding:6px;grid-template-columns:repeat(2,minmax(0,1fr))}.columna-juego{grid-column:1;grid-row:2;order:2;width:100%;gap:8px}.patrocinio-inferior{grid-column:1;grid-row:auto;order:3;max-width:100%;padding:6px;grid-template-columns:repeat(3,minmax(0,1fr))}.patrocinio-inferior img{max-height:150px}.patrocinio-lateral img{max-width:none}.game-panel{grid-column:1;grid-row:auto;order:1}.game-panel{min-height:0}.choice{font-size:12px;min-height:84px}.choice span{font-size:29px}.duel{gap:7px;padding:8px}.duel-card{min-height:130px;padding:8px 4px}.score{padding:8px 5px}.score strong{font-size:32px}}
 </style>
 </head>
 <body>
@@ -140,6 +140,7 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
     <img src="patrocinadores/06.jpg" alt="Patrocinador 06" loading="lazy">
   </aside>
 
+  <div class="columna-juego">
   <section class="panel game-panel">
     <h2>✦ DUELO DE HABILIDAD ✦</h2>
     <div class="scoreboard">
@@ -205,6 +206,7 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
     <img src="patrocinadores/10.jpg" alt="Patrocinador 10" loading="lazy">
     <img src="patrocinadores/11.jpg" alt="Patrocinador 11" loading="lazy">
   </aside>
+  </div>
 
 </main>
 
