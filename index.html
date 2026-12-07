@@ -139,12 +139,8 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
 
 <main class="paneles">
   <aside class="patrocinio patrocinio-lateral" aria-label="Patrocinadores laterales">
-    <img src="patrocinadores/01.jpg" alt="Patrocinador 01" loading="lazy">
-    <img src="patrocinadores/02.jpg" alt="Patrocinador 02" loading="lazy">
-    <img src="patrocinadores/03.jpg" alt="Patrocinador 03" loading="lazy">
-    <img src="patrocinadores/04.jpg" alt="Patrocinador 04" loading="lazy">
-    <img src="patrocinadores/05.jpg" alt="Patrocinador 05" loading="lazy">
-    <img src="patrocinadores/06.jpg" alt="Patrocinador 06" loading="lazy">
+    <img src="patrocinadores/01.jpg" alt="Patrocinador 01" loading="eager">
+    <img src="patrocinadores/02.jpg" alt="Patrocinador 02" loading="eager">
   </aside>
 
   <div class="columna-juego">
@@ -218,15 +214,14 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
       <div class="rejilla-verticales"></div>
     </div>
     <div class="imagenes-patrocinadores-fuente" hidden>
-      <img src="patrocinadores/03.jpg" alt="Patrocinador 03" loading="lazy">
-      <img src="patrocinadores/04.jpg" alt="Patrocinador 04" loading="lazy">
-      <img src="patrocinadores/05.jpg" alt="Patrocinador 05" loading="lazy">
-      <img src="patrocinadores/06.jpg" alt="Patrocinador 06" loading="lazy">
-      <img src="patrocinadores/07.jpg" alt="Patrocinador 07" loading="lazy">
-      <img src="patrocinadores/08.jpg" alt="Patrocinador 08" loading="lazy">
-      <img src="patrocinadores/09.jpg" alt="Patrocinador 09" loading="lazy">
+      <img src="patrocinadores/03.jpg" alt="Patrocinador 03" loading="eager">
+      <img src="patrocinadores/04.jpg" alt="Patrocinador 04" loading="eager">
+      <img src="patrocinadores/05.jpg" alt="Patrocinador 05" loading="eager">
+      <img src="patrocinadores/06.jpg" alt="Patrocinador 06" loading="eager">
+      <img src="patrocinadores/07.jpg" alt="Patrocinador 07" loading="eager">
+      <img src="patrocinadores/08.jpg" alt="Patrocinador 08" loading="eager">
+      <img src="patrocinadores/09.jpg" alt="Patrocinador 09" loading="eager">
       <img src="patrocinadores/10.jpg" alt="Patrocinador 10" loading="lazy">
-      <img src="patrocinadores/11.jpg" alt="Patrocinador 11" loading="lazy">
     </div>
   </section>
 
@@ -776,13 +771,15 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
       const numero = Number(alt.slice(-2));
       if (numero >= 1 && numero <= 2) {
         lateralSponsors.appendChild(img);
-      } else if (numero >= 3 && numero <= 11) {
-        const proporcion = img.naturalWidth / img.naturalHeight;
-        (proporcion > 1.18 ? horizontalSponsors : verticalSponsors).appendChild(img);
+      } else if (numero >= 3 && numero <= 6) {
+        verticalSponsors.appendChild(img);
+      } else if (numero >= 7 && numero <= 10) {
+        horizontalSponsors.appendChild(img);
       }
     };
     if (img.complete && img.naturalWidth) classify();
     else {
+      img.loading = "eager";
       img.addEventListener("load", classify, { once: true });
       img.addEventListener("error", () => { img.style.display = "none"; }, { once: true });
     }
