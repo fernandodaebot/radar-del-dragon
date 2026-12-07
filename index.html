@@ -30,7 +30,14 @@ h1{margin:0;color:#f8fbff;font-size:clamp(34px,4.5vw,52px);letter-spacing:4px;fo
 .paneles{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,820px);gap:22px;justify-content:center;align-items:start;padding:0 18px 22px;max-width:1280px;margin:auto}
 .patrocinio{padding:8px;background:linear-gradient(145deg,rgba(255,216,77,.16),rgba(255,70,93,.08));border:1px solid rgba(255,216,77,.35);border-radius:18px;box-shadow:0 10px 32px rgba(0,0,0,.35);display:grid;gap:10px;align-content:start}
 .patrocinio-lateral{grid-column:1;grid-row:1;grid-template-columns:1fr}
-.columna-juego{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:8px;min-width:0}.patrocinio-inferior{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:0;align-items:start}
+.columna-juego{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+.patrocinio-inferior{grid-column:1/-1;grid-row:2;display:flex;flex-direction:column;gap:12px;padding:10px;margin-top:0}
+.grupo-patrocinadores{min-width:0;padding:10px;border:1px solid rgba(255,216,77,.32);border-radius:12px;background:rgba(0,0,0,.16)}
+.grupo-patrocinadores h3{margin:0 0 9px;color:var(--gold);font-size:11px;letter-spacing:1.5px}
+.rejilla-horizontales{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;align-items:center}
+.rejilla-verticales{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;align-items:start}
+.patrocinio-inferior .rejilla-horizontales img{width:100%;height:auto;max-height:150px;object-fit:contain;background:rgba(0,0,0,.18)}
+.patrocinio-inferior .rejilla-verticales img{width:100%;height:auto;max-height:none;object-fit:contain}
 .patrocinio img{display:block;width:100%;max-width:none;border:2px solid var(--gold);border-radius:13px;box-shadow:0 0 18px rgba(255,174,36,.22);cursor:zoom-in;transition:transform .18s,filter .18s}
 .patrocinio img:hover{filter:brightness(1.08)}
 .patrocinio-inferior img{height:auto;max-height:none;object-fit:contain;background:rgba(0,0,0,.2)}
@@ -114,8 +121,8 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
 .modal-privacy{text-align:center;margin-top:12px;color:#604c2c;font-size:11px;font-weight:800}
 #mensajeRegistro{color:#245c39;font-weight:900}
 .form-wrap h3{text-align:center;color:var(--gold);margin:0 0 8px}.form-wrap p{text-align:center;color:#ccc;font-size:13px}.form-wrap input{display:block;width:100%;padding:11px;margin:8px 0;border:1px solid #596174;border-radius:8px;background:#eef1f7;color:#111;font-size:15px}.message{min-height:20px;color:var(--gold);font-size:13px;text-align:center;margin-top:8px}footer{color:#737d91;padding:10px;font-size:11px}
-@media(max-width:850px){.ranking-list{grid-template-columns:repeat(3,minmax(0,1fr));max-height:307px}.paneles{grid-template-columns:minmax(190px,260px) minmax(0,1fr);gap:14px}.columna-juego{grid-column:2;grid-row:1;gap:8px}.patrocinio-inferior{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.patrocinio-inferior img{max-height:none}}
-@media(max-width:620px){header{padding-top:18px}.ranking-panel{width:calc(100% - 20px);margin:10px auto 14px}.ranking-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:442px;overflow-y:auto;overflow-x:hidden;padding-bottom:4px}.rank-row{min-width:0}.paneles{display:flex;flex-direction:column;align-items:stretch;padding:0 10px 18px}.patrocinio-lateral{grid-column:1;grid-row:1;order:1;max-width:100%;padding:6px;grid-template-columns:1fr}.columna-juego{grid-column:1;grid-row:2;order:2;width:100%;gap:8px}.patrocinio-inferior{grid-column:1;grid-row:3;order:3;max-width:100%;padding:6px;grid-template-columns:repeat(auto-fill,minmax(135px,1fr))}.patrocinio-inferior img{max-height:none}.patrocinio-lateral img{max-width:none}.game-panel{grid-column:1;grid-row:auto;order:1}.game-panel{min-height:0}.choice{font-size:12px;min-height:84px}.choice span{font-size:29px}.duel{gap:7px;padding:8px}.duel-card{min-height:130px;padding:8px 4px}.score{padding:8px 5px}.score strong{font-size:32px}}
+@media(max-width:850px){.ranking-list{grid-template-columns:repeat(3,minmax(0,1fr));max-height:307px}.paneles{grid-template-columns:minmax(190px,260px) minmax(0,1fr);gap:14px}.columna-juego{grid-column:2;grid-row:1;gap:8px}.patrocinio-inferior{grid-column:1/-1;grid-row:2}.rejilla-horizontales{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.rejilla-verticales{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}}
+@media(max-width:620px){header{padding-top:18px}.ranking-panel{width:calc(100% - 20px);margin:10px auto 14px}.ranking-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:442px;overflow-y:auto;overflow-x:hidden;padding-bottom:4px}.rank-row{min-width:0}.paneles{display:flex;flex-direction:column;align-items:stretch;padding:0 10px 18px}.patrocinio-lateral{grid-column:1;grid-row:1;order:1;max-width:100%;padding:6px;grid-template-columns:1fr}.columna-juego{grid-column:1;grid-row:2;order:2;width:100%;gap:8px}.patrocinio-inferior{grid-column:1;grid-row:3;order:3;max-width:100%;padding:6px}.rejilla-horizontales{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}.rejilla-verticales{grid-template-columns:repeat(2,minmax(0,1fr))}.patrocinio-lateral img{max-width:none}.game-panel{grid-column:1;grid-row:auto;order:1}.game-panel{min-height:0}.choice{font-size:12px;min-height:84px}.choice span{font-size:29px}.duel{gap:7px;padding:8px}.duel-card{min-height:130px;padding:8px 4px}.score{padding:8px 5px}.score strong{font-size:32px}}
 </style>
 </head>
 <body>
@@ -201,17 +208,27 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
 
   </div>
 
-  <aside class="patrocinio patrocinio-inferior" aria-label="Patrocinadores inferiores">
-    <img src="patrocinadores/03.jpg" alt="Patrocinador 03" loading="lazy">
-    <img src="patrocinadores/04.jpg" alt="Patrocinador 04" loading="lazy">
-    <img src="patrocinadores/05.jpg" alt="Patrocinador 05" loading="lazy">
-    <img src="patrocinadores/06.jpg" alt="Patrocinador 06" loading="lazy">
-    <img src="patrocinadores/07.jpg" alt="Patrocinador 07" loading="lazy">
-    <img src="patrocinadores/08.jpg" alt="Patrocinador 08" loading="lazy">
-    <img src="patrocinadores/09.jpg" alt="Patrocinador 09" loading="lazy">
-    <img src="patrocinadores/10.jpg" alt="Patrocinador 10" loading="lazy">
-    <img src="patrocinadores/11.jpg" alt="Patrocinador 11" loading="lazy">
-  </aside>
+  <section class="patrocinio-inferior" aria-label="Patrocinadores inferiores">
+    <div class="grupo-patrocinadores grupo-horizontales" aria-label="Patrocinadores horizontales">
+      <h3>✦ PATROCINADORES ✦</h3>
+      <div class="rejilla-horizontales"></div>
+    </div>
+    <div class="grupo-patrocinadores grupo-verticales" aria-label="Carteles patrocinadores">
+      <h3>✦ EVENTOS Y ANUNCIOS ✦</h3>
+      <div class="rejilla-verticales"></div>
+    </div>
+    <div class="imagenes-patrocinadores-fuente" hidden>
+      <img src="patrocinadores/03.jpg" alt="Patrocinador 03" loading="lazy">
+      <img src="patrocinadores/04.jpg" alt="Patrocinador 04" loading="lazy">
+      <img src="patrocinadores/05.jpg" alt="Patrocinador 05" loading="lazy">
+      <img src="patrocinadores/06.jpg" alt="Patrocinador 06" loading="lazy">
+      <img src="patrocinadores/07.jpg" alt="Patrocinador 07" loading="lazy">
+      <img src="patrocinadores/08.jpg" alt="Patrocinador 08" loading="lazy">
+      <img src="patrocinadores/09.jpg" alt="Patrocinador 09" loading="lazy">
+      <img src="patrocinadores/10.jpg" alt="Patrocinador 10" loading="lazy">
+      <img src="patrocinadores/11.jpg" alt="Patrocinador 11" loading="lazy">
+    </div>
+  </section>
 
 </main>
 
@@ -746,8 +763,9 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
   // Distribuye automáticamente los patrocinadores según su orientación.
   // Los carteles verticales quedan al costado; los horizontales, debajo del juego.
   const lateralSponsors = document.querySelector(".patrocinio-lateral");
-  const bottomSponsors = document.querySelector(".patrocinio-inferior");
-  document.querySelectorAll(".patrocinio img").forEach((img) => {
+  const horizontalSponsors = document.querySelector(".rejilla-horizontales");
+  const verticalSponsors = document.querySelector(".rejilla-verticales");
+  document.querySelectorAll(".patrocinio img, .imagenes-patrocinadores-fuente img").forEach((img) => {
     const classify = () => {
       if (!img.naturalWidth || !img.naturalHeight) {
         img.style.display = "none";
@@ -756,11 +774,14 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
       img.style.display = "";
       const alt = img.getAttribute("alt") || "";
       const numero = Number(alt.slice(-2));
-      // Solo 01 y 02 acompañan al juego; 03–11 van al panel inferior de ancho completo.
-      if (numero >= 1 && numero <= 2) lateralSponsors.appendChild(img);
-      else if (numero >= 3 && numero <= 11) bottomSponsors.appendChild(img);
+      if (numero >= 1 && numero <= 2) {
+        lateralSponsors.appendChild(img);
+      } else if (numero >= 3 && numero <= 11) {
+        const proporcion = img.naturalWidth / img.naturalHeight;
+        (proporcion > 1.18 ? horizontalSponsors : verticalSponsors).appendChild(img);
+      }
     };
-    if (img.complete) classify();
+    if (img.complete && img.naturalWidth) classify();
     else {
       img.addEventListener("load", classify, { once: true });
       img.addEventListener("error", () => { img.style.display = "none"; }, { once: true });
