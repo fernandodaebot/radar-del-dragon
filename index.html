@@ -333,75 +333,71 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
 
   function elegirJugadaDaebot() {
     const contraria = { piedra: "papel", papel: "tijeras", tijeras: "piedra" };
-    const historial = historialJugador.slice(-7);
+    const siguiente = { piedra: "papel", papel: "tijeras", tijeras: "piedra" };
+    const historial = historialJugador.slice(-12);
 
-    // El análisis de las primeras seis jugadas queda registrado en el historial.
-    // MODO CARNADA: permite que el jugador descubra el patrón y consiga hasta
-    // cinco victorias antes de cambiar de comportamiento.
-    if (puntosJugador < 5) {
-      if (historial.length === 0) {
-        return OPCIONES[Math.floor(Math.random() * OPCIONES.length)];
-      }
-      const ultima = historial[historial.length - 1];
-      const resultadoAnterior = historialResultados[historialResultados.length - 1];
-      const prediccion = resultadoAnterior === "jugador"
-        ? ultima
-        : { piedra: "papel", papel: "tijeras", tijeras: "piedra" }[ultima];
-      return contraria[prediccion];
+    // Sin historial, DAEBOT comienza de forma impredecible.
+    if (historial.length === 0) {
+      intentoVictoriaTrasEmpates = false;
+      return OPCIONES[Math.floor(Math.random() * OPCIONES.length)];
     }
 
-    // Predicción común para los modos PRESA y CAZADOR: frecuencia reciente
-    // ponderada y patrones de transición. Nunca se conoce la jugada futura,
-    // por lo que la predicción puede fallar.
-    const ultimas = historial.slice(-5);
-    const frecuencias = { piedra: 0, papel: 0, tijeras: 0 };
-    ultimas.forEach((jugada, indice) => { frecuencias[jugada] += indice + 1; });
-
-    let prediccionFrecuencia = OPCIONES.reduce((a, b) =>
-      frecuencias[a] >= frecuencias[b] ? a : b
-    );
+    // PREDICCIÓN ADAPTATIVA: combina frecuencia reciente, transiciones
+    // repetidas y la reacción del jugador después de ganar o perder.
+    const ultimas = historial.slice(-8);
+    const puntuacion = { piedra: 0, papel: 0, tijeras: 0 };
+    ultimas.forEach((jugada, indice) => {
+      puntuacion[jugada] += indice + 1;
+    });
 
     const ultima = historial[historial.length - 1];
     const transiciones = { piedra: 0, papel: 0, tijeras: 0 };
     for (let i = 0; i < historial.length - 1; i++) {
-      if (historial[i] === ultima) transiciones[historial[i + 1]]++;
+      if (historial[i] === ultima) transiciones[historial[i + 1]] += 2;
+    }
+    OPCIONES.forEach(jugada => puntuacion[jugada] += transiciones[jugada]);
+
+    const resultadoAnterior = historialResultados[historialResultados.length - 1];
+    if (resultadoAnterior === "jugador") {
+      // Después de ganar, algunos jugadores repiten su jugada.
+      puntuacion[ultima] += 3;
+    } else if (resultadoAnterior === "daebot") {
+      // Después de perder, muchos cambian intentando superar al rival.
+      puntuacion[siguiente[ultima]] += 2;
     }
 
-    const totalTransiciones = transiciones.piedra + transiciones.papel + transiciones.tijeras;
-    let prediccion = prediccionFrecuencia;
-    if (totalTransiciones > 0) {
-      const prediccionTransicion = OPCIONES.reduce((a, b) =>
-        transiciones[a] >= transiciones[b] ? a : b
-      );
-      if (prediccionTransicion !== prediccionFrecuencia) {
-        prediccion = Math.random() < 0.5 ? prediccionFrecuencia : prediccionTransicion;
-      }
+    const maximo = Math.max(...OPCIONES.map(j => puntuacion[j]));
+    const candidatas = OPCIONES.filter(j => puntuacion[j] === maximo);
+    const prediccion = candidatas[Math.floor(Math.random() * candidatas.length)];
+
+    // Si el jugador repite patrones, DAEBOT los aprovecha. Si los cambia,
+    // la parte aleatoria evita que el contraataque sea completamente predecible.
+    const modoJefeFinal = puntosJugador >= 7 || puntosDaebot >= 7;
+    const modoCombate = puntosJugador >= 3;
+    const empatoAntes = empatesConsecutivosPresa >= 1;
+    intentoVictoriaTrasEmpates = empatoAntes && !modoJefeFinal;
+
+    let probabilidadEmpate;
+    let probabilidadVictoria;
+
+    if (modoJefeFinal) {
+      // Fase final: DAEBOT prioriza cerrar el duelo, sin ser infalible.
+      probabilidadEmpate = 0.20;
+      probabilidadVictoria = 0.70;
+    } else if (modoCombate) {
+      // Combate: mezcla lectura de patrones y empates ocasionales.
+      probabilidadEmpate = empatoAntes ? 0.25 : 0.35;
+      probabilidadVictoria = empatoAntes ? 0.65 : 0.55;
+    } else {
+      // Inicio: permite estudiar al jugador y evita una dificultad injusta.
+      probabilidadEmpate = 0.45;
+      probabilidadVictoria = 0.40;
     }
 
-    // MODO CAZADOR: se activa al llegar cualquiera de los dos a 8 puntos.
-    // Contraataca la predicción el 75% de las veces; el 25% restante es aleatorio.
-    if (puntosJugador >= 8 || puntosDaebot >= 8) {
-      intentoVictoriaTrasEmpates = false;
-      return Math.random() < 0.75
-        ? contraria[prediccion]
-        : OPCIONES[Math.floor(Math.random() * OPCIONES.length)];
-    }
-
-    // MODO PRESA: después de las primeras cinco victorias del jugador,
-    // intenta provocar tres empates y en la cuarta ronda intenta ganar.
-    intentoVictoriaTrasEmpates = empatesConsecutivosPresa >= 3;
-    if (intentoVictoriaTrasEmpates) {
-      // 70% intenta vencer la predicción; 30% conserva incertidumbre.
-      return Math.random() < 0.70
-        ? contraria[prediccion]
-        : OPCIONES[Math.floor(Math.random() * OPCIONES.length)];
-    }
-
-    // Para buscar empates, intenta igualar la jugada que predice del jugador.
-    // El 20% de variación evita que la estrategia sea completamente fija.
-    return Math.random() < 0.80
-      ? prediccion
-      : OPCIONES[Math.floor(Math.random() * OPCIONES.length)];
+    const azar = Math.random();
+    if (azar < probabilidadEmpate) return prediccion;
+    if (azar < probabilidadEmpate + probabilidadVictoria) return contraria[prediccion];
+    return OPCIONES[Math.floor(Math.random() * OPCIONES.length)];
   }
 
   function resultadoRonda(jugador, daebot) {
@@ -569,7 +565,7 @@ h2{color:var(--gold);margin:3px 0 11px;text-shadow:0 0 12px rgba(255,174,36,.2)}
 
     // Lleva la cuenta de empates durante el modo presa. Tras tres empates,
     // la siguiente ronda intenta ganar; luego la secuencia vuelve a empezar.
-    if (puntosJugador >= 5 && puntosJugador < 8 && puntosDaebot < 8) {
+    if (puntosJugador >= 3 && puntosJugador < 7 && puntosDaebot < 7) {
       if (intentoVictoriaTrasEmpates) {
         empatesConsecutivosPresa = 0;
         intentoVictoriaTrasEmpates = false;
